@@ -120,35 +120,6 @@ public class CameraRenderer implements Runnable, TextureView.SurfaceTextureListe
 	@Override
 	public void run() {
 		initGL(surfaceTexture);
-
-//		if (cameraFilterMap.size() > 0) {
-//			Log.d("Add Filters", "Filters have already been added to filter map...");
-//			return;
-//		} else {
-//			Log.d("Add Filters", "Adding filters to filter map...");
-		// Setup camera filters map
-//			cameraFilterMap.append(R.id.filter0, new OriginalFilter(context));
-//			cameraFilterMap.append(R.id.filter1, new EdgeDetectionFilter(context));
-//			cameraFilterMap.append(R.id.filter2, new PixelizeFilter(context));
-//			cameraFilterMap.append(R.id.filter3, new EMInterferenceFilter(context));
-//			cameraFilterMap.append(R.id.filter4, new TrianglesMosaicFilter(context));
-//			cameraFilterMap.append(R.id.filter5, new LegofiedFilter(context));
-//			cameraFilterMap.append(R.id.filter6, new TileMosaicFilter(context));
-//			cameraFilterMap.append(R.id.filter7, new BlueorangeFilter(context));
-//			cameraFilterMap.append(R.id.filter8, new ChromaticAberrationFilter(context));
-//			cameraFilterMap.append(R.id.filter9, new BasicDeformFilter(context));
-//			cameraFilterMap.append(R.id.filter10, new ContrastFilter(context));
-//			cameraFilterMap.append(R.id.filter11, new NoiseWarpFilter(context));
-//			cameraFilterMap.append(R.id.filter12, new RefractionFilter(context));
-//			cameraFilterMap.append(R.id.filter13, new MappingFilter(context));
-//			cameraFilterMap.append(R.id.filter14, new CrosshatchFilter(context));
-//			cameraFilterMap.append(R.id.filter15, new LichtensteinEsqueFilter(context));
-//			cameraFilterMap.append(R.id.filter16, new AsciiArtFilter(context));
-//			cameraFilterMap.append(R.id.filter17, new MoneyFilter(context));
-//			cameraFilterMap.append(R.id.filter18, new CrackedFilter(context));
-//			cameraFilterMap.append(R.id.filter19, new PolygonizationFilter(context));
-//			cameraFilterMap.append(R.id.filter20, new JFAVoronoiFilter(context));
-
 		CustomFilter customFilter = new CustomFilter(context);
 		cameraFilterMap.append(R.id.filter21, customFilter);
 		customFilter.setEffectParametersListener(new CustomFilter.EffectParameterListener() {
