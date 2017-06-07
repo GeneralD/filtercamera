@@ -32,15 +32,15 @@ public class SettingActivity extends AppCompatActivity {
 	SeekBar focusSeekber;
 	@BindView(R.id.settings_exposure_checkbox)
 	CheckBox exposureCheckbox;
-	@BindView(R.id.settings_exposure_seekbar)
+	@BindView(R.id.settings_exposure_seekber)
 	SeekBar exposureSeekbar;
 	@BindView(R.id.settings_color_checkbox)
 	CheckBox colorCheckbox;
-	@BindView(R.id.settings_red_seekbar)
+	@BindView(R.id.settings_red_seekber)
 	SeekBar redSeekbar;
-	@BindView(R.id.settings_green_seekbar)
+	@BindView(R.id.settings_green_seekber)
 	SeekBar greenSeekbar;
-	@BindView(R.id.settings_blue_seekbar)
+	@BindView(R.id.settings_blue_seekber)
 	SeekBar blueSeekbar;
 
 	@Override

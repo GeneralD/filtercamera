@@ -38,7 +38,7 @@ public class CameraActivity extends AppCompatActivity {
 
 	@BindView(R.id.camera_texture_view)
 	TextureView textureView;
-	@BindView(R.id.camera_background_image_view)
+	@BindView(R.id.completed_background_image_view)
 	ImageView bgImageView;
 
 	private CameraRenderer renderer;
