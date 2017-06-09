@@ -32,15 +32,15 @@ public class SettingActivity extends AppCompatActivity {
 	SeekBar focusSeekber;
 	@BindView(R.id.settings_exposure_checkbox)
 	CheckBox exposureCheckbox;
-	@BindView(R.id.settings_exposure_seekber)
+	@BindView(R.id.settings_exposure_seekbar)
 	SeekBar exposureSeekbar;
 	@BindView(R.id.settings_color_checkbox)
 	CheckBox colorCheckbox;
-	@BindView(R.id.settings_red_seekber)
+	@BindView(R.id.settings_red_seekbar)
 	SeekBar redSeekbar;
-	@BindView(R.id.settings_green_seekber)
+	@BindView(R.id.settings_green_seekbar)
 	SeekBar greenSeekbar;
-	@BindView(R.id.settings_blue_seekber)
+	@BindView(R.id.settings_blue_seekbar)
 	SeekBar blueSeekbar;
 
 	@Override
@@ -93,6 +93,7 @@ public class SettingActivity extends AppCompatActivity {
 		public int red = 255;
 		public int green = 255;
 		public int blue = 255;
+		public int alpha = 255;
 		public boolean autoColor = false;
 
 		public static Settings sharedSettings(Context context) {
@@ -102,7 +103,6 @@ public class SettingActivity extends AppCompatActivity {
 
 		@Override
 		void loadAfter() {
-
 		}
 	}
 }

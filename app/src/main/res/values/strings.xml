@@ -1,3 +1,18 @@
 <resources>
 	<string name="app_name">CameraFilter</string>
+	<string name="decrease_symbol" translatable="false">-</string>
+	<string name="increase_symbol" translatable="false">+</string>
+	<string name="label_check">Check</string>
+	<string name="label_ip_address">IP Address</string>
+	<string name="label_setting">Setting</string>
+	<string name="label_focus">Focus</string>
+	<string name="zero_symbol" translatable="false">±0</string>
+	<string name="label_color">Color</string>
+	<string name="label_auto">Auto</string>
+	<string name="label_ok" translatable="false">OK</string>
+	<string name="label_exposure">Exposure</string>
+	<string name="symbol_vertical_line" translatable="false">|</string>
+	<string name="label_red">R</string>
+	<string name="label_green">G</string>
+	<string name="label_blue">B</string>
 </resources>

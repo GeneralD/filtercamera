@@ -1,0 +1,56 @@
+/*
+ * Created by Yumenosuke Koukata on 6/8/2017.
+ * Copyright (c) 2017 ZYXW. All rights reserved.
+ */
+
+package filter_camera.zyxw.com.filtercamera;
+
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.os.Environment;
+import android.util.Log;
+import android.widget.Toast;
+
+import net.protyposis.android.spectaculum.SpectaculumView;
+
+import java.io.BufferedOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+
+/**
+ * An implementation of the OnFrameCapturedCallback that saves captured frames to png files.
+ */
+public class MyOnFrameCapturedCallback implements SpectaculumView.OnFrameCapturedCallback {
+
+	private Context mContext;
+	private String mFileNamePrefix;
+
+	public MyOnFrameCapturedCallback(Context context, String fileNamePrefix) {
+		mContext = context;
+		mFileNamePrefix = fileNamePrefix;
+	}
+
+	@Override
+	public void onFrameCaptured(Bitmap bitmap) {
+		File targetFile = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES),
+				mFileNamePrefix + System.currentTimeMillis() + ".png");
+		if (saveBitmapToFile(bitmap, targetFile)) {
+			Toast.makeText(mContext, "Saved frame to " + targetFile.getPath(), Toast.LENGTH_LONG).show();
+		} else {
+			Toast.makeText(mContext, "Failed saving frame", Toast.LENGTH_LONG).show();
+		}
+	}
+
+	private boolean saveBitmapToFile(Bitmap bitmap, File file) {
+		try {
+			BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(file));
+			bitmap.compress(Bitmap.CompressFormat.PNG, 90, bos);
+			bos.close();
+			return true;
+		} catch (IOException e) {
+			Log.e(getClass().getSimpleName(), "failed to save frame", e);
+		}
+		return false;
+	}
+}

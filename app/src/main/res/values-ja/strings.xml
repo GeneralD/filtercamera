@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Created by Yumenosuke Koukata on 6/9/2017.
+  ~ Copyright (c) 2017 ZYXW. All rights reserved.
+  -->
+
+<resources>
+	<string name="app_name">フィルターカメラ</string>
+	<string name="decrease_symbol"></string>
+	<string name="label_auto">標準</string>
+	<string name="label_blue">青</string>
+	<string name="label_green">緑</string>
+	<string name="label_red">赤</string>
+	<string name="label_setting">設定</string>
+	<string name="label_ip_address">IPアドレス</string>
+	<string name="label_focus">フォーカス</string>
+	<string name="label_exposure">露光</string>
+	<string name="label_color">色バランス</string>
+	<string name="label_check">確認</string>
+</resources>
