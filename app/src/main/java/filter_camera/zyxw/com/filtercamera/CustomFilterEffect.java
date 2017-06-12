@@ -18,7 +18,7 @@ import net.protyposis.android.spectaculum.gles.TextureShaderProgram;
 
 public class CustomFilterEffect extends ShaderEffect {
 
-	private float mR, mG, mB, mA;
+	private float mR, mG, mB, mA, mEx;
 	private final SettingActivity.Settings settings;
 
 	public CustomFilterEffect(String name, SettingActivity.Settings settings) {
@@ -39,35 +39,45 @@ public class CustomFilterEffect extends ShaderEffect {
 		mG = settings.autoColor ? 1 : (float) settings.green / 255f;
 		mB = settings.autoColor ? 1 : (float) settings.blue / 255f;
 		mA = settings.autoColor ? 1 : (float) settings.alpha / 255f;
+		mEx = settings.autoExpose ? 1 : (float) Math.pow(10d, ((double) settings.expose - 50d) / 50d); // [10^-1=0.1, 10^1=10]
 
 		Log.d(getClass().getSimpleName(), String.format("(r, g, b, a) = (%.2f, %.2f, %.2f, %.2f)", mR, mG, mB, mA));
+		Log.d(getClass().getSimpleName(), String.format("exposure = %.2f", mEx));
 
 		addParameter(new FloatParameter("Red", 0.0f, 1.0f, mR, new FloatParameter.Delegate() {
 			@Override
 			public void setValue(Float value) {
 				mR = value;
-				filterShader.setColor(mR, mG, mB, mA);
+				filterShader.setValues(mR, mG, mB, mA, mEx);
 			}
 		}));
 		addParameter(new FloatParameter("Green", 0.0f, 1.0f, mG, new FloatParameter.Delegate() {
 			@Override
 			public void setValue(Float value) {
 				mG = value;
-				filterShader.setColor(mR, mG, mB, mA);
+				filterShader.setValues(mR, mG, mB, mA, mEx);
 			}
 		}));
 		addParameter(new FloatParameter("Blue", 0.0f, 1.0f, mB, new FloatParameter.Delegate() {
 			@Override
 			public void setValue(Float value) {
 				mB = value;
-				filterShader.setColor(mR, mG, mB, mA);
+				filterShader.setValues(mR, mG, mB, mA, mEx);
 			}
 		}));
 		addParameter(new FloatParameter("Alpha", 0.0f, 1.0f, mA, new FloatParameter.Delegate() {
 			@Override
 			public void setValue(Float value) {
 				mA = value;
-				filterShader.setColor(mR, mG, mB, mA);
+				filterShader.setValues(mR, mG, mB, mA, mEx);
+			}
+		}));
+
+		addParameter(new FloatParameter("Exposure", 0.0f, 1.0f, mEx, new FloatParameter.Delegate() {
+			@Override
+			public void setValue(Float value) {
+				mEx = value;
+				filterShader.setValues(mR, mG, mB, mA, mEx);
 			}
 		}));
 

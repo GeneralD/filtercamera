@@ -3,8 +3,22 @@ precision mediump float;
 uniform sampler2D s_Texture;
 uniform vec2 u_TextureSize;
 uniform vec4 color;
+uniform float exposure;
 varying vec2 v_TextureCoord;
 
 void main() {
-  gl_FragColor = texture2D(s_Texture, v_TextureCoord) * color;
+	vec3 tex = texture2D(s_Texture, v_TextureCoord).rgb;
+
+	// Exposure tone mapping
+    vec3 mapped = vec3(1.0) - exp(-tex * exposure);
+
+    // Gamma correction
+    const float gamma = 2.2;
+    mapped = pow(mapped, vec3(1.0 / gamma));
+
+    // Color
+    vec4 colored = vec4(mapped, 1.0) * color;
+
+    // output
+    gl_FragColor = colored;
 }

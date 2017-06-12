@@ -7,6 +7,7 @@ package filter_camera.zyxw.com.filtercamera;
 
 import android.content.Context;
 import android.os.Bundle;
+import android.support.annotation.IntRange;
 import android.support.annotation.Nullable;
 import android.support.v7.app.AppCompatActivity;
 import android.view.View;
@@ -88,11 +89,16 @@ public class SettingActivity extends AppCompatActivity {
 		public String ip = "192.268.10.1";
 		public int focus;
 		public boolean autoFocus = false;
+		@IntRange(from = 0, to = 100)
 		public int expose = 50;
 		public boolean autoExpose = false;
+		@IntRange(from = 0, to = 255)
 		public int red = 255;
+		@IntRange(from = 0, to = 255)
 		public int green = 255;
+		@IntRange(from = 0, to = 255)
 		public int blue = 255;
+		@IntRange(from = 0, to = 255)
 		public int alpha = 255;
 		public boolean autoColor = false;
 

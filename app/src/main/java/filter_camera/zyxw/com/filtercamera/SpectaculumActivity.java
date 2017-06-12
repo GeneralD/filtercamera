@@ -9,7 +9,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
 
-import net.protyposis.android.spectaculum.CameraView;
+import net.protyposis.android.spectaculum.CustomCameraView;
 import net.protyposis.android.spectaculum.effects.NoEffect;
 
 import butterknife.BindView;
@@ -22,7 +22,7 @@ public class SpectaculumActivity extends AppCompatActivity {
 	private static final int EFFECT_INDEX_CUSTOM_FILTER_EFFECT = 1;
 
 	@BindView(R.id.camera_spectaculum_view)
-	CameraView cameraView;
+	CustomCameraView cameraView;
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
@@ -31,7 +31,6 @@ public class SpectaculumActivity extends AppCompatActivity {
 		ButterKnife.bind(this);
 
 		cameraView.setOnFrameCapturedCallback(new MyOnFrameCapturedCallback(this, "temp.png"));
-		cameraView.setTouchEnabled(true);
 		cameraView.setSoundEffectsEnabled(true);
 
 		// add filter effects

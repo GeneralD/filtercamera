@@ -6,6 +6,7 @@
 package filter_camera.zyxw.com.filtercamera;
 
 import android.opengl.GLES20;
+import android.support.annotation.FloatRange;
 
 import net.protyposis.android.spectaculum.gles.GLUtils;
 import net.protyposis.android.spectaculum.gles.TextureShaderProgram;
@@ -18,16 +19,21 @@ import net.protyposis.android.spectaculum.gles.TextureShaderProgram;
 class CustomFilterShaderProgram extends TextureShaderProgram {
 
 	protected int mColorHandle;
+	protected int mExposureHandle;
 
 	public CustomFilterShaderProgram() {
 		super("fs_custom.glsl");
 
 		mColorHandle = GLES20.glGetUniformLocation(mProgramHandle, "color");
 		GLUtils.checkError("glGetUniformLocation color");
+
+		mExposureHandle = GLES20.glGetUniformLocation(mProgramHandle, "exposure");
+		GLUtils.checkError("glGetUniformLocation exposure");
 	}
 
-	public void setColor(float r, float g, float b, float a) {
+	public void setValues(@FloatRange(from = 0, to = 1) float red, @FloatRange(from = 0, to = 1) float green, @FloatRange(from = 0, to = 1) float blue, @FloatRange(from = 0, to = 1) float alpha, @FloatRange(from = 0, to = 1) float exposure) {
 		use();
-		GLES20.glUniform4f(mColorHandle, r, g, b, a);
+		GLES20.glUniform4f(mColorHandle, red, green, blue, alpha);
+		GLES20.glUniform1f(mExposureHandle, exposure);
 	}
 }

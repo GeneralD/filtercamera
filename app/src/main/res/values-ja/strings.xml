@@ -6,7 +6,6 @@
 
 <resources>
 	<string name="app_name">フィルターカメラ</string>
-	<!--<string name="decrease_symbol"></string>-->
 	<string name="label_auto">標準</string>
 	<string name="label_blue">青</string>
 	<string name="label_green">緑</string>
