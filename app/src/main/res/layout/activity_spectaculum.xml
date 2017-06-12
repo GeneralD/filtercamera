@@ -24,7 +24,7 @@
 		app:layout_constraintTop_toTopOf="parent"
 		app:layout_constraintVertical_bias="0.0" />
 
-	<net.protyposis.android.spectaculum.CustomCameraView
+	<net.protyposis.android.spectaculum.CameraView
 		android:id="@+id/camera_spectaculum_view"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"/>

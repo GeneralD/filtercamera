@@ -9,7 +9,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
 
-import net.protyposis.android.spectaculum.CustomCameraView;
+import net.protyposis.android.spectaculum.CameraView;
 import net.protyposis.android.spectaculum.effects.NoEffect;
 
 import butterknife.BindView;
@@ -22,7 +22,7 @@ public class SpectaculumActivity extends AppCompatActivity {
 	private static final int EFFECT_INDEX_CUSTOM_FILTER_EFFECT = 1;
 
 	@BindView(R.id.camera_spectaculum_view)
-	CustomCameraView cameraView;
+	CameraView cameraView;
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
