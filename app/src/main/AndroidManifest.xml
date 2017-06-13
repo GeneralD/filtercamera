@@ -21,13 +21,26 @@
 		android:roundIcon="@mipmap/ic_launcher"
 		android:supportsRtl="true"
 		android:theme="@style/AppTheme">
-		<activity android:name=".SpectaculumActivity">
+		<activity
+			android:name=".spectaculum.SpectaculumActivity"
+			android:screenOrientation="sensorPortrait">
 			<intent-filter>
 				<action android:name="android.intent.action.MAIN"/>
+
 				<category android:name="android.intent.category.LAUNCHER"/>
 			</intent-filter>
 		</activity>
-		<activity android:name=".SettingActivity">
+		<activity
+			android:name=".settings.SettingActivity"
+			android:screenOrientation="sensorPortrait">
+		</activity>
+		<activity
+			android:name=".PreviewActivity"
+			android:screenOrientation="sensorPortrait">
+		</activity>
+		<activity
+			android:name=".CompletedActivity"
+			android:screenOrientation="sensorPortrait">
 		</activity>
 	</application>
 

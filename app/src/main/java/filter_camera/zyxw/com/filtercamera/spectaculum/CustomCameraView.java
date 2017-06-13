@@ -1,4 +1,9 @@
-package filter_camera.zyxw.com.filtercamera;
+/*
+ * Created by Yumenosuke Koukata on 6/12/2017.
+ * Copyright (c) 2017 ZYXW. All rights reserved.
+ */
+
+package filter_camera.zyxw.com.filtercamera.spectaculum;
 
 import android.content.Context;
 import android.content.pm.PackageManager;
@@ -8,12 +13,15 @@ import android.util.Log;
 import android.view.Surface;
 import android.view.SurfaceHolder;
 import android.view.WindowManager;
+import android.widget.Toast;
 
 import net.protyposis.android.spectaculum.InputSurfaceHolder;
 import net.protyposis.android.spectaculum.SpectaculumView;
 
 import java.io.IOException;
 import java.util.List;
+
+import filter_camera.zyxw.com.filtercamera.settings.Settings;
 
 /**
  * @author Mario Guggenberger
@@ -86,13 +94,7 @@ public class CustomCameraView extends SpectaculumView {
 			if (mCamera == null) {
 				mCamera = Camera.open(mCameraId);
 
-				// enable autofocus if available
-				List<String> supportedFocusModes = mCamera.getParameters().getSupportedFocusModes();
-				if (supportedFocusModes != null && supportedFocusModes.contains(Camera.Parameters.FOCUS_MODE_CONTINUOUS_VIDEO)) {
-					Camera.Parameters params = mCamera.getParameters();
-					params.setFocusMode(Camera.Parameters.FOCUS_MODE_CONTINUOUS_VIDEO);
-					mCamera.setParameters(params);
-				}
+				applyFocusMode();
 
 				// set orientation
 				Camera.CameraInfo info = new Camera.CameraInfo();
@@ -161,4 +163,27 @@ public class CustomCameraView extends SpectaculumView {
 		stopCamera();
 		startCamera();
 	}
+
+	private void applyFocusMode() {
+		if (mCamera == null) return;
+
+		Settings settings = Settings.sharedSettings(this.getContext());
+		String focusMode = settings.autoFocus ? Camera.Parameters.FOCUS_MODE_CONTINUOUS_VIDEO : Camera.Parameters.FOCUS_MODE_FIXED;
+
+		Camera.Parameters params = mCamera.getParameters();
+		List<String> supportedFocusModes = params.getSupportedFocusModes();
+		if (supportedFocusModes != null) {
+			if (supportedFocusModes.contains(focusMode)) {
+				params.setFocusMode(focusMode);
+				mCamera.setParameters(params);
+				Log.d(getClass().getSimpleName(), String.format("focus mode has been changed to %s.", focusMode));
+			} else
+				Toast.makeText(getContext(), String.format("This device doesn't support focus mode: %s.", focusMode), Toast.LENGTH_SHORT).show();
+		}
+	}
+
+	public void updateFocusMode() {
+		applyFocusMode();
+	}
+
 }

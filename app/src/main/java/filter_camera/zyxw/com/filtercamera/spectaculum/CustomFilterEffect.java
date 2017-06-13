@@ -1,15 +1,17 @@
 /*
- * Created by Yumenosuke Koukata on 6/9/2017.
+ * Created by Yumenosuke Koukata on 6/12/2017.
  * Copyright (c) 2017 ZYXW. All rights reserved.
  */
 
-package filter_camera.zyxw.com.filtercamera;
+package filter_camera.zyxw.com.filtercamera.spectaculum;
 
 import android.util.Log;
 
 import net.protyposis.android.spectaculum.effects.FloatParameter;
 import net.protyposis.android.spectaculum.effects.ShaderEffect;
 import net.protyposis.android.spectaculum.gles.TextureShaderProgram;
+
+import filter_camera.zyxw.com.filtercamera.settings.Settings;
 
 /**
  * @author yumenosuke-k
@@ -19,14 +21,14 @@ import net.protyposis.android.spectaculum.gles.TextureShaderProgram;
 public class CustomFilterEffect extends ShaderEffect {
 
 	private float mR, mG, mB, mA, mEx;
-	private final SettingActivity.Settings settings;
+	private final Settings settings;
 
-	public CustomFilterEffect(String name, SettingActivity.Settings settings) {
+	public CustomFilterEffect(String name, Settings settings) {
 		super(name);
 		this.settings = settings;
 	}
 
-	public CustomFilterEffect(SettingActivity.Settings settings) {
+	public CustomFilterEffect(Settings settings) {
 		super();
 		this.settings = settings;
 	}

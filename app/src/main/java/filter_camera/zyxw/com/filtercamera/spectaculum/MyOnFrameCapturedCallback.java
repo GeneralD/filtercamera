@@ -1,9 +1,9 @@
 /*
- * Created by Yumenosuke Koukata on 6/8/2017.
+ * Created by Yumenosuke Koukata on 6/12/2017.
  * Copyright (c) 2017 ZYXW. All rights reserved.
  */
 
-package filter_camera.zyxw.com.filtercamera;
+package filter_camera.zyxw.com.filtercamera.spectaculum;
 
 import android.content.Context;
 import android.graphics.Bitmap;

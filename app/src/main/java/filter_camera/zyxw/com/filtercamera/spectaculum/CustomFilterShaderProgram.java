@@ -1,9 +1,9 @@
 /*
- * Created by Yumenosuke Koukata on 6/9/2017.
+ * Created by Yumenosuke Koukata on 6/12/2017.
  * Copyright (c) 2017 ZYXW. All rights reserved.
  */
 
-package filter_camera.zyxw.com.filtercamera;
+package filter_camera.zyxw.com.filtercamera.spectaculum;
 
 import android.opengl.GLES20;
 import android.support.annotation.FloatRange;

@@ -1,20 +1,22 @@
 /*
- * Created by Yumenosuke Koukata on 6/8/2017.
+ * Created by Yumenosuke Koukata on 6/12/2017.
  * Copyright (c) 2017 ZYXW. All rights reserved.
  */
 
-package filter_camera.zyxw.com.filtercamera;
+package filter_camera.zyxw.com.filtercamera.spectaculum;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
 
-import net.protyposis.android.spectaculum.CameraView;
 import net.protyposis.android.spectaculum.effects.NoEffect;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
 import butterknife.OnClick;
+import filter_camera.zyxw.com.filtercamera.R;
+import filter_camera.zyxw.com.filtercamera.settings.SettingActivity;
+import filter_camera.zyxw.com.filtercamera.settings.Settings;
 
 public class SpectaculumActivity extends AppCompatActivity {
 
@@ -22,7 +24,7 @@ public class SpectaculumActivity extends AppCompatActivity {
 	private static final int EFFECT_INDEX_CUSTOM_FILTER_EFFECT = 1;
 
 	@BindView(R.id.camera_spectaculum_view)
-	CameraView cameraView;
+	CustomCameraView cameraView;
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
@@ -34,7 +36,7 @@ public class SpectaculumActivity extends AppCompatActivity {
 		cameraView.setSoundEffectsEnabled(true);
 
 		// add filter effects
-		SettingActivity.Settings settings = SettingActivity.Settings.sharedSettings(getApplicationContext());
+		Settings settings = Settings.sharedSettings(getApplicationContext());
 		CustomFilterEffect customFilterEffect = new CustomFilterEffect(settings);
 		cameraView.addEffect(new NoEffect(), customFilterEffect);
 		cameraView.selectEffect(EFFECT_INDEX_CUSTOM_FILTER_EFFECT);
@@ -54,6 +56,8 @@ public class SpectaculumActivity extends AppCompatActivity {
 		// update parameters
 		cameraView.selectEffect(EFFECT_INDEX_NO_EFFECT);
 		cameraView.selectEffect(EFFECT_INDEX_CUSTOM_FILTER_EFFECT);
+
+		cameraView.updateFocusMode();
 	}
 
 	@OnClick(R.id.camera_setting_button)

@@ -1,4 +1,9 @@
-package filter_camera.zyxw.com.filtercamera;
+/*
+ * Created by Yumenosuke Koukata on 6/13/2017.
+ * Copyright (c) 2017 ZYXW. All rights reserved.
+ */
+
+package filter_camera.zyxw.com.filtercamera.settings;
 
 import android.content.Context;
 

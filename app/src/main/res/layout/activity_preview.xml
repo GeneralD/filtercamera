@@ -23,7 +23,7 @@
         app:srcCompat="@android:color/background_light" />
 
     <ImageView
-        android:id="@+id/preview_backgraund_image_view"
+        android:id="@+id/preview_background_image_view"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@drawable/background"
@@ -39,7 +39,7 @@
         android:text="Review"
         android:textColor="@android:color/background_light"
         android:textSize="30sp"
-        app:layout_constraintBottom_toBottomOf="@+id/preview_backgraund_image_view"
+        app:layout_constraintBottom_toBottomOf="@+id/preview_background_image_view"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -55,27 +55,27 @@
         app:layout_constraintHorizontal_bias="0.21"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintBottom_toBottomOf="@+id/preview_backgraund_image_view"
+        app:layout_constraintBottom_toBottomOf="@+id/preview_background_image_view"
         android:layout_marginBottom="8dp"
-        app:layout_constraintTop_toTopOf="@+id/preview_backgraund_image_view"
+        app:layout_constraintTop_toTopOf="@+id/preview_background_image_view"
         android:layout_marginTop="8dp"
         app:layout_constraintVertical_bias="0.65"
         android:layout_marginRight="8dp" />
 
     <ImageButton
-        android:id="@+id/preview_weman_button"
+        android:id="@+id/preview_woman_button"
         android:layout_width="65dp"
         android:layout_height="65dp"
         android:layout_marginEnd="8dp"
         android:layout_marginLeft="8dp"
         android:layout_marginRight="8dp"
         android:layout_marginStart="8dp"
-        android:background="@drawable/weman"
+        android:background="@drawable/woman"
         app:layout_constraintLeft_toRightOf="@+id/preview_man_button"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintBottom_toBottomOf="@+id/preview_backgraund_image_view"
+        app:layout_constraintBottom_toBottomOf="@+id/preview_background_image_view"
         android:layout_marginBottom="8dp"
-        app:layout_constraintTop_toTopOf="@+id/preview_backgraund_image_view"
+        app:layout_constraintTop_toTopOf="@+id/preview_background_image_view"
         android:layout_marginTop="8dp"
         app:layout_constraintVertical_bias="0.65"
         app:layout_constraintHorizontal_bias="0.6" />
@@ -102,10 +102,10 @@
         android:layout_marginTop="8dp"
         android:background="@drawable/btn_long"
         android:text="Send to server"
-        app:layout_constraintBottom_toBottomOf="@+id/preview_backgraund_image_view"
+        app:layout_constraintBottom_toBottomOf="@+id/preview_background_image_view"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/preview_backgraund_image_view"
+        app:layout_constraintTop_toTopOf="@+id/preview_background_image_view"
         app:layout_constraintVertical_bias="0.9" />
 
 </android.support.constraint.ConstraintLayout>
