@@ -16,14 +16,6 @@ void main() {
     const float gamma = 2.2;
     mapped = pow(mapped, vec3(1.0 / gamma));
 
-    float x = v_TextureCoord.x - 0.5;
-    float y = v_TextureCoord.y - 0.5;
-    bool in_Circle = (x * x) / 0.25 + (y * y) / 0.25 <= 1.0;
-
-    // Color
-	if(in_Circle) {
-        gl_FragColor = vec4(mapped, 1.0) * color;
-    } else {
-        gl_FragColor = vec4(0.0, 0.0, 0.0, 0.0);
-    }
+	// Adjust RGB
+	gl_FragColor = vec4(mapped, 1.0) * color;
 }

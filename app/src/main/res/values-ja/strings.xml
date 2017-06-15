@@ -16,4 +16,7 @@
 	<string name="label_exposure">露光</string>
 	<string name="label_color">色バランス</string>
 	<string name="label_check">確認</string>
+	<string name="camera_shot_label">とる</string>
+	<string name="request_permission">このアプリはカメラの利用許可が必要です。</string>
+	<string name="camera_error">この端末はCamera2 APIをサポートしていません。</string>
 </resources>

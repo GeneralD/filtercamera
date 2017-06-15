@@ -12,54 +12,68 @@
 	android:layout_height="match_parent">
 
 
-	<ImageView
-		android:id="@+id/completed_background_image_view"
+	<RelativeLayout
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		android:background="@drawable/background"
 		app:layout_constraintBottom_toBottomOf="parent"
-		app:layout_constraintHorizontal_bias="0.0"
 		app:layout_constraintLeft_toLeftOf="parent"
 		app:layout_constraintRight_toRightOf="parent"
-		app:layout_constraintTop_toTopOf="parent"
-		app:layout_constraintVertical_bias="0.0" />
+		app:layout_constraintTop_toTopOf="parent">
 
-	<filter_camera.zyxw.com.filtercamera.spectaculum.CustomCameraView
-		android:id="@+id/camera_spectaculum_view"
-		android:layout_width="wrap_content"
-		android:layout_height="wrap_content"/>
 
-	<Button
-		android:id="@+id/camera_setting_button"
-		android:layout_width="75dp"
-		android:layout_height="34dp"
-		android:layout_marginRight="16dp"
-		android:layout_marginTop="16dp"
-		android:background="@drawable/btn_long"
-		android:text="Setting"
-		app:layout_constraintRight_toRightOf="parent"
-		app:layout_constraintTop_toTopOf="parent"
-		android:layout_marginEnd="16dp"
-		tools:layout_editor_absoluteX="293dp" />
+		<filter_camera.zyxw.com.filtercamera.spectaculum.CustomCameraView
+			android:id="@+id/camera_spectaculum_view"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintHorizontal_bias="0.0"
+			app:layout_constraintLeft_toLeftOf="parent"
+			app:layout_constraintRight_toRightOf="parent"
+			app:layout_constraintTop_toTopOf="parent"
+			app:layout_constraintVertical_bias="0.0"/>
 
-	<Button
-		android:id="@+id/camera_capture_button"
-		android:layout_width="234dp"
-		android:layout_height="56dp"
-		android:layout_marginBottom="32dp"
-		android:layout_marginEnd="32dp"
-		android:layout_marginLeft="32dp"
-		android:layout_marginRight="32dp"
-		android:layout_marginStart="32dp"
-		android:background="@drawable/btn_long"
-		android:elevation="0dp"
-		android:text="Take Photo"
-		android:textSize="18sp"
-		app:layout_constraintBottom_toBottomOf="@+id/camera_texture_view"
-		app:layout_constraintLeft_toLeftOf="parent"
-		app:layout_constraintRight_toRightOf="parent"
-		app:layout_constraintTop_toTopOf="@+id/camera_texture_view"
-		app:layout_constraintVertical_bias="0.9"
-		tools:layout_editor_absoluteX="83dp" />
+		<Button
+			android:id="@+id/camera_setting_button"
+			android:layout_width="88dp"
+			android:layout_height="48dp"
+			android:layout_marginEnd="16dp"
+			android:layout_marginRight="16dp"
+			android:layout_marginTop="16dp"
+			android:background="@drawable/btn_long"
+			android:text="@string/label_setting"
+			app:layout_constraintRight_toRightOf="parent"
+			app:layout_constraintTop_toTopOf="parent"
+			/>
+
+		<Button
+			android:id="@+id/camera_capture_button"
+			android:layout_width="234dp"
+			android:layout_height="56dp"
+			android:layout_marginEnd="32dp"
+			android:layout_marginLeft="32dp"
+			android:layout_marginRight="32dp"
+			android:layout_marginStart="32dp"
+			android:background="@drawable/btn_long"
+			android:elevation="0dp"
+			android:text="@string/camera_shot_label"
+			android:textSize="18sp"
+			app:layout_constraintLeft_toLeftOf="parent"
+			app:layout_constraintRight_toRightOf="parent"
+			app:layout_constraintVertical_bias="0.9"
+			tools:layout_editor_absoluteY="0dp"/>
+
+		<ImageView
+			android:id="@+id/completed_background_image_view"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:background="@drawable/background"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintHorizontal_bias="0.0"
+			app:layout_constraintLeft_toLeftOf="parent"
+			app:layout_constraintRight_toRightOf="parent"
+			app:layout_constraintTop_toTopOf="parent"
+			app:layout_constraintVertical_bias="0.0"
+			/>
+	</RelativeLayout>
 
 </android.support.constraint.ConstraintLayout>

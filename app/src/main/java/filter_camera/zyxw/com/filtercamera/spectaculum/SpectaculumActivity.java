@@ -5,9 +5,9 @@
 
 package filter_camera.zyxw.com.filtercamera.spectaculum;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
-import android.support.v7.app.AppCompatActivity;
 
 import net.protyposis.android.spectaculum.effects.NoEffect;
 
@@ -18,7 +18,7 @@ import filter_camera.zyxw.com.filtercamera.R;
 import filter_camera.zyxw.com.filtercamera.settings.SettingActivity;
 import filter_camera.zyxw.com.filtercamera.settings.Settings;
 
-public class SpectaculumActivity extends AppCompatActivity {
+public class SpectaculumActivity extends Activity {
 
 	private static final int EFFECT_INDEX_NO_EFFECT = 0;
 	private static final int EFFECT_INDEX_CUSTOM_FILTER_EFFECT = 1;
@@ -31,7 +31,7 @@ public class SpectaculumActivity extends AppCompatActivity {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_spectaculum);
 		ButterKnife.bind(this);
-
+		
 		cameraView.setOnFrameCapturedCallback(new MyOnFrameCapturedCallback(this, "temp.png"));
 		cameraView.setSoundEffectsEnabled(true);
 

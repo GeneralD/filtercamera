@@ -15,4 +15,7 @@
 	<string name="label_red">R</string>
 	<string name="label_green">G</string>
 	<string name="label_blue">B</string>
+	<string name="camera_shot_label">Take Photo</string>
+	<string name="request_permission">This app needs camera permission.</string>
+	<string name="camera_error">This device doesn\'t support Camera2 API.</string>
 </resources>
