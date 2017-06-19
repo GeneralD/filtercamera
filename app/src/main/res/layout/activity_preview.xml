@@ -5,107 +5,109 @@
   -->
 
 <android.support.constraint.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	tools:ignore="ContentDescription"
+	>
 
 
-    <ImageView
-        android:id="@+id/imageView8"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@android:color/background_light" />
+	<net.protyposis.android.spectaculum.ImageView
+		android:id="@+id/preview_result_image_view"
+		android:layout_width="0dp"
+		android:layout_height="0dp"
+		app:layout_constraintBottom_toBottomOf="parent"
+		app:layout_constraintLeft_toLeftOf="parent"
+		app:layout_constraintRight_toRightOf="parent"
+		app:layout_constraintTop_toTopOf="parent"
+		app:srcCompat="@android:color/background_light"/>
 
-    <ImageView
-        android:id="@+id/preview_background_image_view"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:background="@drawable/background"
-        tools:layout_editor_absoluteX="0dp"
-        tools:layout_editor_absoluteY="0dp" />
+	<ImageView
+		android:id="@+id/preview_background_image_view"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:background="@drawable/background"
+		tools:layout_editor_absoluteY="0dp"
+		tools:layout_editor_absoluteX="0dp"/>
 
-    <TextView
-        android:id="@+id/textView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
-        android:layout_marginTop="8dp"
-        android:text="Review"
-        android:textColor="@android:color/background_light"
-        android:textSize="30sp"
-        app:layout_constraintBottom_toBottomOf="@+id/preview_background_image_view"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.110000014" />
+	<TextView
+		android:id="@+id/textView"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginBottom="8dp"
+		android:layout_marginTop="8dp"
+		android:text="@string/preview_label"
+		android:textColor="@android:color/background_light"
+		android:textSize="30sp"
+		app:layout_constraintBottom_toBottomOf="@+id/preview_background_image_view"
+		app:layout_constraintLeft_toLeftOf="parent"
+		app:layout_constraintRight_toRightOf="parent"
+		app:layout_constraintTop_toTopOf="parent"
+		app:layout_constraintVertical_bias="0.110000014"/>
 
-    <ImageButton
-        android:id="@+id/preview_man_button"
-        android:layout_width="65dp"
-        android:layout_height="65dp"
-        android:layout_marginLeft="8dp"
-        android:layout_marginStart="8dp"
-        android:background="@drawable/man"
-        app:layout_constraintHorizontal_bias="0.21"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintBottom_toBottomOf="@+id/preview_background_image_view"
-        android:layout_marginBottom="8dp"
-        app:layout_constraintTop_toTopOf="@+id/preview_background_image_view"
-        android:layout_marginTop="8dp"
-        app:layout_constraintVertical_bias="0.65"
-        android:layout_marginRight="8dp" />
+	<ImageButton
+		android:id="@+id/preview_man_button"
+		android:layout_width="65dp"
+		android:layout_height="65dp"
+		android:layout_marginBottom="8dp"
+		android:layout_marginLeft="8dp"
+		android:layout_marginRight="8dp"
+		android:layout_marginStart="8dp"
+		android:layout_marginTop="8dp"
+		android:background="@drawable/man"
+		app:layout_constraintBottom_toBottomOf="@+id/preview_background_image_view"
+		app:layout_constraintHorizontal_bias="0.21"
+		app:layout_constraintLeft_toLeftOf="parent"
+		app:layout_constraintRight_toRightOf="parent"
+		app:layout_constraintTop_toTopOf="@+id/preview_background_image_view"
+		app:layout_constraintVertical_bias="0.65"
+		android:layout_marginEnd="8dp"/>
 
-    <ImageButton
-        android:id="@+id/preview_woman_button"
-        android:layout_width="65dp"
-        android:layout_height="65dp"
-        android:layout_marginEnd="8dp"
-        android:layout_marginLeft="8dp"
-        android:layout_marginRight="8dp"
-        android:layout_marginStart="8dp"
-        android:background="@drawable/woman"
-        app:layout_constraintLeft_toRightOf="@+id/preview_man_button"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintBottom_toBottomOf="@+id/preview_background_image_view"
-        android:layout_marginBottom="8dp"
-        app:layout_constraintTop_toTopOf="@+id/preview_background_image_view"
-        android:layout_marginTop="8dp"
-        app:layout_constraintVertical_bias="0.65"
-        app:layout_constraintHorizontal_bias="0.6" />
+	<ImageButton
+		android:id="@+id/preview_woman_button"
+		android:layout_width="65dp"
+		android:layout_height="65dp"
+		android:layout_marginBottom="8dp"
+		android:layout_marginEnd="8dp"
+		android:layout_marginLeft="8dp"
+		android:layout_marginRight="8dp"
+		android:layout_marginStart="8dp"
+		android:layout_marginTop="8dp"
+		android:background="@drawable/woman"
+		app:layout_constraintBottom_toBottomOf="@+id/preview_background_image_view"
+		app:layout_constraintHorizontal_bias="0.6"
+		app:layout_constraintLeft_toRightOf="@+id/preview_man_button"
+		app:layout_constraintRight_toRightOf="parent"
+		app:layout_constraintTop_toTopOf="@+id/preview_background_image_view"
+		app:layout_constraintVertical_bias="0.65"/>
 
-    <ImageButton
-        android:id="@+id/preview_retry_button"
-        android:layout_width="65dp"
-        android:layout_height="65dp"
-        android:layout_marginBottom="0dp"
-        android:layout_marginTop="8dp"
-        android:background="@drawable/retry"
-        app:layout_constraintBottom_toTopOf="@+id/preview_send_to_server_button"
-        app:layout_constraintHorizontal_bias="0.501"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/imageView8"
-        app:layout_constraintVertical_bias="0.95" />
+	<ImageButton
+		android:id="@+id/preview_retry_button"
+		android:layout_width="65dp"
+		android:layout_height="65dp"
+		android:layout_marginTop="8dp"
+		android:background="@drawable/retry"
+		app:layout_constraintBottom_toTopOf="@+id/preview_send_to_server_button"
+		app:layout_constraintHorizontal_bias="0.501"
+		app:layout_constraintLeft_toLeftOf="parent"
+		app:layout_constraintRight_toRightOf="parent"
+		app:layout_constraintTop_toTopOf="@+id/preview_result_image_view"
+		app:layout_constraintVertical_bias="0.95"/>
 
-    <Button
-        android:id="@+id/preview_send_to_server_button"
-        android:layout_width="248dp"
-        android:layout_height="48dp"
-        android:layout_marginBottom="8dp"
-        android:layout_marginTop="8dp"
-        android:background="@drawable/btn_long"
-        android:text="Send to server"
-        app:layout_constraintBottom_toBottomOf="@+id/preview_background_image_view"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/preview_background_image_view"
-        app:layout_constraintVertical_bias="0.9" />
+	<Button
+		android:id="@+id/preview_send_to_server_button"
+		android:layout_width="248dp"
+		android:layout_height="48dp"
+		android:layout_marginBottom="8dp"
+		android:layout_marginTop="8dp"
+		android:background="@drawable/btn_long"
+		android:text="@string/send_to_server_label"
+		app:layout_constraintBottom_toBottomOf="@+id/preview_background_image_view"
+		app:layout_constraintLeft_toLeftOf="parent"
+		app:layout_constraintRight_toRightOf="parent"
+		app:layout_constraintTop_toTopOf="@+id/preview_background_image_view"
+		app:layout_constraintVertical_bias="0.9"/>
 
 </android.support.constraint.ConstraintLayout>

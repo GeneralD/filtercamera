@@ -9,36 +9,43 @@ import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 
+import net.protyposis.android.spectaculum.CameraView;
 import net.protyposis.android.spectaculum.effects.NoEffect;
+
+import java.io.File;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
 import butterknife.OnClick;
+import filter_camera.zyxw.com.filtercamera.PreviewActivity;
 import filter_camera.zyxw.com.filtercamera.R;
 import filter_camera.zyxw.com.filtercamera.settings.SettingActivity;
 import filter_camera.zyxw.com.filtercamera.settings.Settings;
 
-public class SpectaculumActivity extends Activity {
+public class SpectaculumActivity extends Activity implements MyOnFrameCapturedCallback.OnSavingImageCompletedListener {
+
+	public static final String INTENT_EXTRA_NAME_PHOTO_PATH = "photo path";
 
 	private static final int EFFECT_INDEX_NO_EFFECT = 0;
 	private static final int EFFECT_INDEX_CUSTOM_FILTER_EFFECT = 1;
 
 	@BindView(R.id.camera_spectaculum_view)
-	CustomCameraView cameraView;
+	CameraView cameraView;
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_spectaculum);
 		ButterKnife.bind(this);
-		
-		cameraView.setOnFrameCapturedCallback(new MyOnFrameCapturedCallback(this, "temp.png"));
+
+		cameraView.setOnFrameCapturedCallback(new MyOnFrameCapturedCallback(this, "temp", this));
 		cameraView.setSoundEffectsEnabled(true);
 
 		// add filter effects
 		Settings settings = Settings.sharedSettings(getApplicationContext());
 		CustomFilterEffect customFilterEffect = new CustomFilterEffect(settings);
 		cameraView.addEffect(new NoEffect(), customFilterEffect);
+		cameraView.setTouchEnabled(true);
 		cameraView.selectEffect(EFFECT_INDEX_CUSTOM_FILTER_EFFECT);
 	}
 
@@ -56,8 +63,12 @@ public class SpectaculumActivity extends Activity {
 		// update parameters
 		cameraView.selectEffect(EFFECT_INDEX_NO_EFFECT);
 		cameraView.selectEffect(EFFECT_INDEX_CUSTOM_FILTER_EFFECT);
+	}
 
-		cameraView.updateFocusMode();
+	@Override
+	public void onCompleted(File path, boolean success) {
+		Intent intent = new Intent(this, PreviewActivity.class).putExtra(INTENT_EXTRA_NAME_PHOTO_PATH, path);
+		startActivity(intent);
 	}
 
 	@OnClick(R.id.camera_setting_button)

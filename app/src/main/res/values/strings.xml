@@ -18,4 +18,7 @@
 	<string name="camera_shot_label">Take Photo</string>
 	<string name="request_permission">This app needs camera permission.</string>
 	<string name="camera_error">This device doesn\'t support Camera2 API.</string>
+	<string name="preview_label">Preview</string>
+	<string name="send_to_server_label">Send to server</string>
+	<string name="message_tell_gender">Please tell your gender at first.</string>
 </resources>

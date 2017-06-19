@@ -25,21 +25,34 @@ public class MyOnFrameCapturedCallback implements SpectaculumView.OnFrameCapture
 
 	private Context mContext;
 	private String mFileNamePrefix;
+	private OnSavingImageCompletedListener onSavingImageCompletedListener;
 
+	/**
+	 * @param context
+	 * @param fileNamePrefix result bitmap will be saved onto disk with this name, or null means no need to save.
+	 */
 	public MyOnFrameCapturedCallback(Context context, String fileNamePrefix) {
+		this(context, fileNamePrefix, null);
+	}
+
+	/**
+	 * @param context
+	 * @param fileNamePrefix result bitmap will be saved onto disk with this name, or null means no need to save.
+	 */
+	public MyOnFrameCapturedCallback(Context context, String fileNamePrefix, OnSavingImageCompletedListener savingImageCompletedListener) {
 		mContext = context;
 		mFileNamePrefix = fileNamePrefix;
+		onSavingImageCompletedListener = savingImageCompletedListener;
 	}
 
 	@Override
 	public void onFrameCaptured(Bitmap bitmap) {
 		File targetFile = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES),
 				mFileNamePrefix + System.currentTimeMillis() + ".png");
-		if (saveBitmapToFile(bitmap, targetFile)) {
-			Toast.makeText(mContext, "Saved frame to " + targetFile.getPath(), Toast.LENGTH_LONG).show();
-		} else {
-			Toast.makeText(mContext, "Failed saving frame", Toast.LENGTH_LONG).show();
-		}
+		boolean result = saveBitmapToFile(bitmap, targetFile);
+		if (result) Toast.makeText(mContext, "Saved frame to " + targetFile.getPath(), Toast.LENGTH_LONG).show();
+		else Toast.makeText(mContext, "Failed saving frame", Toast.LENGTH_LONG).show();
+		if (onSavingImageCompletedListener != null) onSavingImageCompletedListener.onCompleted(targetFile, result);
 	}
 
 	private boolean saveBitmapToFile(Bitmap bitmap, File file) {
@@ -52,5 +65,10 @@ public class MyOnFrameCapturedCallback implements SpectaculumView.OnFrameCapture
 			Log.e(getClass().getSimpleName(), "failed to save frame", e);
 		}
 		return false;
+	}
+
+	public interface OnSavingImageCompletedListener {
+
+		void onCompleted(File path, boolean success);
 	}
 }
