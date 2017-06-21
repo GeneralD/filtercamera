@@ -43,6 +43,8 @@ dependencies {
 	compile 'net.protyposis.android.spectaculum:spectaculum-effect-immersive:1.2.0'
 
 	compile 'com.amitshekhar.android:android-networking:0.2.0'
+	compile 'com.kaopiz:kprogresshud:1.0.5'
+
 //	compile 'com.github.trippedout:ShaderCamera:-SNAPSHOT', {
 //		exclude group: 'com.android.support', module: 'appcompat'
 //		exclude group: 'com.jakewharton', module: 'butterknife'

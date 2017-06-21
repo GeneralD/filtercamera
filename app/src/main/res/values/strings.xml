@@ -20,5 +20,5 @@
 	<string name="camera_error">This device doesn\'t support Camera2 API.</string>
 	<string name="preview_label">Preview</string>
 	<string name="send_to_server_label">Send to server</string>
-	<string name="message_tell_gender">Please tell your gender at first.</string>
+	<string name="message_tell_gender">Please tell your gender and generation at first.</string>
 </resources>

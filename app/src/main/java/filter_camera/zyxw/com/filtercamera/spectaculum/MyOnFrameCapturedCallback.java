@@ -8,6 +8,7 @@ package filter_camera.zyxw.com.filtercamera.spectaculum;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.os.Environment;
+import android.os.Handler;
 import android.util.Log;
 import android.widget.Toast;
 
@@ -47,12 +48,20 @@ public class MyOnFrameCapturedCallback implements SpectaculumView.OnFrameCapture
 
 	@Override
 	public void onFrameCaptured(Bitmap bitmap) {
-		File targetFile = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES),
+		final File targetFile = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES),
 				mFileNamePrefix + System.currentTimeMillis() + ".png");
-		boolean result = saveBitmapToFile(bitmap, targetFile);
+		final boolean result = saveBitmapToFile(bitmap, targetFile);
 		if (result) Toast.makeText(mContext, "Saved frame to " + targetFile.getPath(), Toast.LENGTH_LONG).show();
 		else Toast.makeText(mContext, "Failed saving frame", Toast.LENGTH_LONG).show();
-		if (onSavingImageCompletedListener != null) onSavingImageCompletedListener.onCompleted(targetFile, result);
+		if (onSavingImageCompletedListener != null) {
+			if (handler != null) handler.post(new Runnable() {
+				@Override
+				public void run() {
+					onSavingImageCompletedListener.onCompleted(targetFile, result);
+				}
+			});
+			else onSavingImageCompletedListener.onCompleted(targetFile, result);
+		}
 	}
 
 	private boolean saveBitmapToFile(Bitmap bitmap, File file) {
@@ -65,6 +74,12 @@ public class MyOnFrameCapturedCallback implements SpectaculumView.OnFrameCapture
 			Log.e(getClass().getSimpleName(), "failed to save frame", e);
 		}
 		return false;
+	}
+
+	private Handler handler;
+
+	public void setHandler(Handler handler) {
+		this.handler = handler;
 	}
 
 	public interface OnSavingImageCompletedListener {

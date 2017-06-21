@@ -19,4 +19,7 @@
 	<string name="camera_shot_label">とる</string>
 	<string name="request_permission">このアプリはカメラの利用許可が必要です。</string>
 	<string name="camera_error">この端末はCamera2 APIをサポートしていません。</string>
+	<string name="send_to_server_label">送信</string>
+	<string name="preview_label">確認</string>
+	<string name="message_tell_gender">まずあなたの性別などを教えてください。</string>
 </resources>

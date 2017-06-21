@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package filter_camera.zyxw.com.filtercamera.camera;
+package filter_camera.zyxw.com.filtercamera.camera2;
 
 import android.Manifest;
 import android.app.Activity;

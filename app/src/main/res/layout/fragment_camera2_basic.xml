@@ -17,7 +17,7 @@
 				android:layout_width="match_parent"
 				android:layout_height="match_parent">
 
-	<filter_camera.zyxw.com.filtercamera.camera.AutoFitTextureView
+	<filter_camera.zyxw.com.filtercamera.camera2.AutoFitTextureView
 		android:id="@+id/camera_texture_view"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"

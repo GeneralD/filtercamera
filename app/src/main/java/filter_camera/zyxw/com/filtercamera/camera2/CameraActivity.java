@@ -3,7 +3,7 @@
  * Copyright (c) 2017 ZYXW. All rights reserved.
  */
 
-package filter_camera.zyxw.com.filtercamera.camera;
+package filter_camera.zyxw.com.filtercamera.camera2;
 
 import android.app.Activity;
 import android.os.Bundle;
