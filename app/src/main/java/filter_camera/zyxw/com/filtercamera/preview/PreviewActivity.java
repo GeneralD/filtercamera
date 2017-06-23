@@ -1,15 +1,14 @@
 /*
- * Created by Yumenosuke Koukata on 6/13/2017.
+ * Created by Yumenosuke Koukata on 6/22/2017.
  * Copyright (c) 2017 ZYXW. All rights reserved.
  */
 
-package filter_camera.zyxw.com.filtercamera;
+package filter_camera.zyxw.com.filtercamera.preview;
 
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.os.Bundle;
 import android.os.Handler;
 import android.support.annotation.Nullable;
@@ -23,17 +22,17 @@ import com.androidnetworking.interfaces.OkHttpResponseAndStringRequestListener;
 import com.androidnetworking.interfaces.UploadProgressListener;
 import com.kaopiz.kprogresshud.KProgressHUD;
 
-import java.io.BufferedInputStream;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
 import butterknife.OnClick;
+import filter_camera.zyxw.com.filtercamera.CompletedActivity;
+import filter_camera.zyxw.com.filtercamera.R;
+import filter_camera.zyxw.com.filtercamera.application.ApplicationProcess;
+import filter_camera.zyxw.com.filtercamera.application.Gender;
+import filter_camera.zyxw.com.filtercamera.application.Generation;
 import filter_camera.zyxw.com.filtercamera.settings.Settings;
-import filter_camera.zyxw.com.filtercamera.spectaculum.MyOnFrameCapturedCallback;
-import filter_camera.zyxw.com.filtercamera.spectaculum.SpectaculumActivity;
 import okhttp3.Response;
 
 /**
@@ -41,11 +40,11 @@ import okhttp3.Response;
  * @since 2017/06/13
  */
 
-public class PreviewActivity extends Activity implements MyOnFrameCapturedCallback.OnSavingImageCompletedListener {
+public class PreviewActivity extends Activity implements OnCapturedFrameSavedCallback.OnSavingImageCompletedListener {
 
 	public static final String INTENT_EXTRA_NAME_FINISHED_PHOTO_PATH = "finished photo path";
 	@BindView(R.id.preview_result_image_view)
-	net.protyposis.android.spectaculum.ImageView resultImageView;
+	OverPanImageView resultImageView;
 
 	@BindView(R.id.preview_background_image_view)
 	ImageView backgroundImageView;
@@ -53,11 +52,9 @@ public class PreviewActivity extends Activity implements MyOnFrameCapturedCallba
 	ImageButton previewManButton;
 	@BindView(R.id.preview_woman_button)
 	ImageButton previewWomanButton;
-//	@BindView(R.id.preview_send_to_server_button)
-//	Button previewSendToServerButton;
 
-	private Gender gender = Gender.None;
-	private Generation generation = Generation.None;
+	private Settings settings;
+	private ApplicationProcess appProcess;
 
 	@Override
 	protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -65,23 +62,22 @@ public class PreviewActivity extends Activity implements MyOnFrameCapturedCallba
 		setContentView(R.layout.activity_preview);
 		ButterKnife.bind(this);
 
-		resultImageView.setTouchEnabled(true);
-		// set image of a photo
-		Intent intent = getIntent();
-		File file = (File) intent.getSerializableExtra(SpectaculumActivity.INTENT_EXTRA_NAME_PHOTO_PATH);
-		try {
-			BufferedInputStream bis = new BufferedInputStream(new FileInputStream(file));
-			Bitmap bitmap = BitmapFactory.decodeStream(bis);
-			resultImageView.setImageBitmap(bitmap);
-			bis.close();
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
+		settings = Settings.sharedSettings(this);
+		appProcess = ApplicationProcess.sharedProcess();
+
+		ApplicationProcess applicationProcess = ApplicationProcess.sharedProcess();
+		Bitmap bitmap = applicationProcess.getPhoto();
+		assert bitmap != null;
+
+		resultImageView.setImageBitmap(bitmap);
 
 		// set OnFrameCapturedCallback
-		MyOnFrameCapturedCallback frameCapturedCallback = new MyOnFrameCapturedCallback(this, "temp2", this);
+		OnCapturedFrameSavedCallback frameCapturedCallback = new OnCapturedFrameSavedCallback(this, "temp2", this);
 		frameCapturedCallback.setHandler(new Handler());
 		resultImageView.setOnFrameCapturedCallback(frameCapturedCallback);
+
+		resultImageView.setOverPanFactor(1.2f);
+		resultImageView.setMinZoomLevel(.8f);
 	}
 
 	@OnClick(R.id.preview_retry_button)
@@ -93,19 +89,19 @@ public class PreviewActivity extends Activity implements MyOnFrameCapturedCallba
 	public void onPreviewManButtonClicked() {
 		previewManButton.setEnabled(false);
 		previewWomanButton.setEnabled(true);
-		gender = Gender.Man;
+		appProcess.setGender(Gender.Man);
 	}
 
 	@OnClick(R.id.preview_woman_button)
 	public void onPreviewWomanButtonClicked() {
 		previewManButton.setEnabled(true);
 		previewWomanButton.setEnabled(false);
-		gender = Gender.Woman;
+		appProcess.setGender(Gender.Woman);
 	}
 
 	@OnClick(R.id.preview_send_to_server_button)
 	public void onPreviewSendToServerButtonClicked() {
-		if (gender == Gender.None || generation == Generation.None) {
+		if (appProcess.getGender() == Gender.None || appProcess.getGeneration() == Generation.None) {
 			Toast.makeText(this, R.string.message_tell_gender, Toast.LENGTH_LONG).show();
 			return;
 		}
@@ -115,7 +111,6 @@ public class PreviewActivity extends Activity implements MyOnFrameCapturedCallba
 	@Override
 	public void onCompleted(final File path, boolean success) {
 		final Context context = this;
-		final Settings settings = Settings.sharedSettings(this);
 		final String url = String.format("http://%s/add_photo.php", settings.ip);
 
 		final KProgressHUD hud = KProgressHUD.create(context)
@@ -127,8 +122,8 @@ public class PreviewActivity extends Activity implements MyOnFrameCapturedCallba
 
 		AndroidNetworking.upload(url)
 				.addMultipartFile(getString(R.string.key_file_photo), path)
-				.addMultipartParameter(gender.postKey(), gender.postValue().toString())
-				.addMultipartParameter(generation.postKey(), generation.postValue().toString())
+				.addMultipartParameter(appProcess.getGender().postKey(), appProcess.getGender().postValue().toString())
+				.addMultipartParameter(appProcess.getGeneration().postKey(), appProcess.getGeneration().postValue().toString())
 				.build()
 				.setUploadProgressListener(new UploadProgressListener() {
 					@Override

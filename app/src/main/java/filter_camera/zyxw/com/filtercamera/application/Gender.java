@@ -1,12 +1,14 @@
 /*
- * Created by Yumenosuke Koukata on 6/20/2017.
+ * Created by Yumenosuke Koukata on 6/23/2017.
  * Copyright (c) 2017 ZYXW. All rights reserved.
  */
 
-package filter_camera.zyxw.com.filtercamera;
+package filter_camera.zyxw.com.filtercamera.application;
 
 import android.content.res.Resources;
 import android.support.annotation.StringRes;
+
+import filter_camera.zyxw.com.filtercamera.R;
 
 public enum Gender implements ServerPostParameter<Integer> {
 	None,

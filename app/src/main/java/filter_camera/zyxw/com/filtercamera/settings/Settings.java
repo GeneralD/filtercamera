@@ -31,6 +31,8 @@ public class Settings extends FileSerializableBase {
 	public int alpha = 255;
 	public boolean autoColor = false;
 
+	public float zoomLevel = 1;
+
 	public static Settings sharedSettings(Context context) {
 		if (INSTANCE == null) INSTANCE = (Settings) newInstance(context, Settings.class, "settings.dat");
 		return INSTANCE;

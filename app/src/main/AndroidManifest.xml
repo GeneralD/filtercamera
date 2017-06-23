@@ -38,7 +38,7 @@
 			android:screenOrientation="sensorPortrait">
 		</activity>
 		<activity
-			android:name=".PreviewActivity"
+			android:name=".preview.PreviewActivity"
 			android:screenOrientation="sensorPortrait">
 		</activity>
 		<activity

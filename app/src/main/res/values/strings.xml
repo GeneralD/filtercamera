@@ -21,4 +21,9 @@
 	<string name="preview_label">Preview</string>
 	<string name="send_to_server_label">Send to server</string>
 	<string name="message_tell_gender">Please tell your gender and generation at first.</string>
+	<string name="content_description_photo_frame" translatable="false">photo frame</string>
+	<string name="content_description_male_button" translatable="false">Male Button</string>
+	<string name="content_description_female_button" translatable="false">Female</string>
+	<string name="content_description_retry_button" translatable="false">Retry</string>
+	<string name="content_description_preview_view" translatable="false">Preview View</string>
 </resources>

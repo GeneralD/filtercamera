@@ -7,30 +7,32 @@ package filter_camera.zyxw.com.filtercamera.spectaculum;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.os.Bundle;
+import android.os.Handler;
+import android.util.Log;
 
 import net.protyposis.android.spectaculum.CameraView;
+import net.protyposis.android.spectaculum.SpectaculumView;
 import net.protyposis.android.spectaculum.effects.NoEffect;
-
-import java.io.File;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
 import butterknife.OnClick;
-import filter_camera.zyxw.com.filtercamera.PreviewActivity;
+import filter_camera.zyxw.com.filtercamera.application.ApplicationProcess;
 import filter_camera.zyxw.com.filtercamera.R;
+import filter_camera.zyxw.com.filtercamera.preview.PreviewActivity;
 import filter_camera.zyxw.com.filtercamera.settings.SettingActivity;
 import filter_camera.zyxw.com.filtercamera.settings.Settings;
 
-public class SpectaculumActivity extends Activity implements MyOnFrameCapturedCallback.OnSavingImageCompletedListener {
-
-	public static final String INTENT_EXTRA_NAME_PHOTO_PATH = "photo path";
+public class SpectaculumActivity extends Activity {
 
 	private static final int EFFECT_INDEX_NO_EFFECT = 0;
 	private static final int EFFECT_INDEX_CUSTOM_FILTER_EFFECT = 1;
 
 	@BindView(R.id.camera_spectaculum_view)
 	CameraView cameraView;
+	private Settings settings;
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
@@ -38,11 +40,28 @@ public class SpectaculumActivity extends Activity implements MyOnFrameCapturedCa
 		setContentView(R.layout.activity_spectaculum);
 		ButterKnife.bind(this);
 
-		cameraView.setOnFrameCapturedCallback(new MyOnFrameCapturedCallback(this, "temp", this));
 		cameraView.setSoundEffectsEnabled(true);
 
+		// when frame captured, call next activity from main thread.
+		final Handler handler = new Handler();
+		cameraView.setOnFrameCapturedCallback(new SpectaculumView.OnFrameCapturedCallback() {
+			@Override
+			public void onFrameCaptured(Bitmap bitmap) {
+				ApplicationProcess process = ApplicationProcess.sharedProcess();
+				process.setPhoto(bitmap);
+				handler.post(new Runnable() {
+					@Override
+					public void run() {
+						Intent intent = new Intent(SpectaculumActivity.this, PreviewActivity.class);
+						startActivity(intent);
+					}
+				});
+			}
+		});
+
+		settings = Settings.sharedSettings(this);
+
 		// add filter effects
-		Settings settings = Settings.sharedSettings(getApplicationContext());
 		CustomFilterEffect customFilterEffect = new CustomFilterEffect(settings);
 		cameraView.addEffect(new NoEffect(), customFilterEffect);
 		cameraView.setTouchEnabled(true);
@@ -52,23 +71,23 @@ public class SpectaculumActivity extends Activity implements MyOnFrameCapturedCa
 	@Override
 	protected void onPause() {
 		super.onPause();
+
+		storeZoom();
+
 		cameraView.onPause();
 	}
 
 	@Override
 	protected void onResume() {
 		super.onResume();
+
 		cameraView.onResume();
+
+		forceRestoreZoom(5, 500);
 
 		// update parameters
 		cameraView.selectEffect(EFFECT_INDEX_NO_EFFECT);
 		cameraView.selectEffect(EFFECT_INDEX_CUSTOM_FILTER_EFFECT);
-	}
-
-	@Override
-	public void onCompleted(File path, boolean success) {
-		Intent intent = new Intent(this, PreviewActivity.class).putExtra(INTENT_EXTRA_NAME_PHOTO_PATH, path);
-		startActivity(intent);
 	}
 
 	@OnClick(R.id.camera_setting_button)
@@ -80,5 +99,31 @@ public class SpectaculumActivity extends Activity implements MyOnFrameCapturedCa
 	@OnClick(R.id.camera_capture_button)
 	public void onCameraCaptureButtonClicked() {
 		cameraView.captureFrame();
+	}
+
+	private void storeZoom() {
+		float zoom = cameraView.getZoomLevel();
+		settings.zoomLevel = zoom;
+		settings.save(this);
+	}
+
+	private void restoreZoom() {
+		float zoom = Math.max(.25f, Math.min(settings.zoomLevel, 4f));
+		cameraView.setZoom(zoom);
+
+	}
+
+	private void forceRestoreZoom(final int times, final long interval) {
+		if (times == 0) {
+			Log.v(getClass().getSimpleName(), "pulsing to request zoom ended.");
+			return;
+		}
+		new Handler().postDelayed(new Runnable() {
+			@Override
+			public void run() {
+				restoreZoom();
+				forceRestoreZoom(times - 1, interval);
+			}
+		}, interval);
 	}
 }

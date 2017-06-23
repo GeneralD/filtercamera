@@ -1,9 +1,9 @@
 /*
- * Created by Yumenosuke Koukata on 6/12/2017.
+ * Created by Yumenosuke Koukata on 6/22/2017.
  * Copyright (c) 2017 ZYXW. All rights reserved.
  */
 
-package filter_camera.zyxw.com.filtercamera.spectaculum;
+package filter_camera.zyxw.com.filtercamera.preview;
 
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -22,7 +22,7 @@ import java.io.IOException;
 /**
  * An implementation of the OnFrameCapturedCallback that saves captured frames to png files.
  */
-public class MyOnFrameCapturedCallback implements SpectaculumView.OnFrameCapturedCallback {
+public class OnCapturedFrameSavedCallback implements SpectaculumView.OnFrameCapturedCallback {
 
 	private Context mContext;
 	private String mFileNamePrefix;
@@ -32,7 +32,7 @@ public class MyOnFrameCapturedCallback implements SpectaculumView.OnFrameCapture
 	 * @param context
 	 * @param fileNamePrefix result bitmap will be saved onto disk with this name, or null means no need to save.
 	 */
-	public MyOnFrameCapturedCallback(Context context, String fileNamePrefix) {
+	public OnCapturedFrameSavedCallback(Context context, String fileNamePrefix) {
 		this(context, fileNamePrefix, null);
 	}
 
@@ -40,7 +40,7 @@ public class MyOnFrameCapturedCallback implements SpectaculumView.OnFrameCapture
 	 * @param context
 	 * @param fileNamePrefix result bitmap will be saved onto disk with this name, or null means no need to save.
 	 */
-	public MyOnFrameCapturedCallback(Context context, String fileNamePrefix, OnSavingImageCompletedListener savingImageCompletedListener) {
+	public OnCapturedFrameSavedCallback(Context context, String fileNamePrefix, OnSavingImageCompletedListener savingImageCompletedListener) {
 		mContext = context;
 		mFileNamePrefix = fileNamePrefix;
 		onSavingImageCompletedListener = savingImageCompletedListener;
