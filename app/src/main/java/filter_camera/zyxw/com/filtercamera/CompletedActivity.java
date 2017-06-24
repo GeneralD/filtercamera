@@ -8,18 +8,84 @@ package filter_camera.zyxw.com.filtercamera;
 import android.content.Intent;
 import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
+import android.view.View;
+import android.view.animation.AlphaAnimation;
+import android.view.animation.Animation;
+import android.widget.CompoundButton;
+import android.widget.RadioButton;
+import android.widget.TextView;
 
+import butterknife.BindView;
 import butterknife.ButterKnife;
+import butterknife.OnCheckedChanged;
 import butterknife.OnClick;
+import filter_camera.zyxw.com.filtercamera.application.ApplicationProcess;
+import filter_camera.zyxw.com.filtercamera.application.Gender;
+import filter_camera.zyxw.com.filtercamera.application.Generation;
 import filter_camera.zyxw.com.filtercamera.settings.SettingActivity;
+import filter_camera.zyxw.com.filtercamera.spectaculum.SpectaculumActivity;
 
 public class CompletedActivity extends AppCompatActivity {
+
+	@BindView(R.id.completed_ok_label)
+	TextView completedOkLabel;
+	@BindView(R.id.completed_next_shot_label)
+	TextView completedNextShotLabel;
+	@BindView(R.id.complete_male_radio_button)
+	RadioButton completeMaleRadioButton;
+	@BindView(R.id.complete_female_radio_button)
+	RadioButton completeFemaleRadioButton;
+	@BindView(R.id.complete_adult_radio_button)
+	RadioButton completeAdultRadioButton;
+	@BindView(R.id.complete_child_radio_button)
+	RadioButton completeChildRadioButton;
+
+	private ApplicationProcess applicationProcess;
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_completed);
 		ButterKnife.bind(this);
+
+		// blinking animation
+		Animation anim = new AlphaAnimation(1f, .2f);
+		anim.setDuration(800);
+		anim.setRepeatCount(Animation.INFINITE);
+		anim.setRepeatMode(Animation.REVERSE);
+		completedNextShotLabel.startAnimation(anim);
+
+		boolean isUploadingOk = getIntent().getBooleanExtra("is ok", false);
+		completedOkLabel.setVisibility(isUploadingOk ? View.VISIBLE : View.INVISIBLE);
+
+		applicationProcess = ApplicationProcess.sharedProcess();
+	}
+
+	@Override
+	protected void onResume() {
+		super.onResume();
+
+		// avoid enum 'None'
+		if (applicationProcess.getGender() == Gender.None) applicationProcess.setGender(Gender.Man);
+		if (applicationProcess.getGeneration() == Generation.None) applicationProcess.setGeneration(Generation.Adult);
+
+		// apply app-shared data to UI
+		switch (applicationProcess.getGender()) {
+			case Man:
+				completeMaleRadioButton.setChecked(true);
+				break;
+			case Woman:
+				completeFemaleRadioButton.setChecked(true);
+				break;
+		}
+		switch (applicationProcess.getGeneration()) {
+			case Adult:
+				completeAdultRadioButton.setChecked(true);
+				break;
+			case Child:
+				completeChildRadioButton.setChecked(true);
+				break;
+		}
 	}
 
 	@OnClick(R.id.completed_setting_button)
@@ -30,5 +96,31 @@ public class CompletedActivity extends AppCompatActivity {
 
 	@OnClick(R.id.next_shot_button)
 	public void onNextShotButtonClicked() {
+		Intent intent = new Intent(this, SpectaculumActivity.class);
+		startActivity(intent);
+	}
+
+	@OnCheckedChanged(R.id.complete_male_radio_button)
+	public void onMaleSelected(CompoundButton button, boolean checked) {
+		if (!checked) return;
+		applicationProcess.setGender(Gender.Man);
+	}
+
+	@OnCheckedChanged(R.id.complete_female_radio_button)
+	public void onFemaleSelected(CompoundButton button, boolean checked) {
+		if (!checked) return;
+		applicationProcess.setGender(Gender.Woman);
+	}
+
+	@OnCheckedChanged(R.id.complete_adult_radio_button)
+	public void onAdultSelected(CompoundButton button, boolean checked) {
+		if (!checked) return;
+		applicationProcess.setGeneration(Generation.Adult);
+	}
+
+	@OnCheckedChanged(R.id.complete_child_radio_button)
+	public void onChildSelected(CompoundButton button, boolean checked) {
+		if (!checked) return;
+		applicationProcess.setGeneration(Generation.Child);
 	}
 }

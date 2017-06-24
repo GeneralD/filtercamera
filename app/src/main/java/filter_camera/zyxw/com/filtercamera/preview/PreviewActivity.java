@@ -12,7 +12,6 @@ import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.os.Handler;
 import android.support.annotation.Nullable;
-import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.Toast;
 
@@ -42,16 +41,10 @@ import okhttp3.Response;
 
 public class PreviewActivity extends Activity implements OnCapturedFrameSavedCallback.OnSavingImageCompletedListener {
 
-	public static final String INTENT_EXTRA_NAME_FINISHED_PHOTO_PATH = "finished photo path";
 	@BindView(R.id.preview_result_image_view)
 	OverPanImageView resultImageView;
-
 	@BindView(R.id.preview_background_image_view)
 	ImageView backgroundImageView;
-	@BindView(R.id.preview_man_button)
-	ImageButton previewManButton;
-	@BindView(R.id.preview_woman_button)
-	ImageButton previewWomanButton;
 
 	private Settings settings;
 	private ApplicationProcess appProcess;
@@ -83,20 +76,6 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 	@OnClick(R.id.preview_retry_button)
 	public void onPreviewRetryButtonClicked() {
 		finish();
-	}
-
-	@OnClick(R.id.preview_man_button)
-	public void onPreviewManButtonClicked() {
-		previewManButton.setEnabled(false);
-		previewWomanButton.setEnabled(true);
-		appProcess.setGender(Gender.Man);
-	}
-
-	@OnClick(R.id.preview_woman_button)
-	public void onPreviewWomanButtonClicked() {
-		previewManButton.setEnabled(true);
-		previewWomanButton.setEnabled(false);
-		appProcess.setGender(Gender.Woman);
 	}
 
 	@OnClick(R.id.preview_send_to_server_button)
@@ -135,7 +114,7 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 			@Override
 			public void onResponse(Response okHttpResponse, String response) {
 				hud.dismiss();
-				Intent intent = new Intent(context, CompletedActivity.class).putExtra(INTENT_EXTRA_NAME_FINISHED_PHOTO_PATH, path);
+				Intent intent = new Intent(context, CompletedActivity.class).setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP).putExtra("is ok", true);
 				startActivity(intent);
 			}
 

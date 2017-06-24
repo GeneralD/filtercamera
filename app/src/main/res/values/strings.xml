@@ -24,6 +24,13 @@
 	<string name="content_description_photo_frame" translatable="false">photo frame</string>
 	<string name="content_description_male_button" translatable="false">Male Button</string>
 	<string name="content_description_female_button" translatable="false">Female</string>
-	<string name="content_description_retry_button" translatable="false">Retry</string>
+	<string name="content_description_retry_button">Retry</string>
 	<string name="content_description_preview_view" translatable="false">Preview View</string>
+	<string name="next_shot_button_label">Next Shot!</string>
+	<string name="take_the_next_shot_label">Please take the next shot</string>
+	<string name="content_description_background" translatable="false">background</string>
+	<string name="boy_label">Boy</string>
+	<string name="girl_label">Girl</string>
+	<string name="child_label">Child</string>
+	<string name="adult_label">Adult</string>
 </resources>

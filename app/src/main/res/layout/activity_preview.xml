@@ -60,23 +60,6 @@
 			android:scaleType="centerCrop"
 			/>
 
-		<ImageButton
-			android:id="@+id/preview_man_button"
-			android:layout_width="65dp"
-			android:layout_height="65dp"
-			android:layout_above="@+id/preview_retry_button"
-			android:layout_marginLeft="8dp"
-			android:layout_marginRight="8dp"
-			android:layout_toStartOf="@+id/preview_retry_button"
-			android:background="@drawable/man"
-			android:contentDescription="@string/content_description_male_button"
-			app:layout_constraintBottom_toBottomOf="@+id/preview_background_image_view"
-			app:layout_constraintHorizontal_bias="0.21"
-			app:layout_constraintLeft_toLeftOf="parent"
-			app:layout_constraintRight_toRightOf="parent"
-			app:layout_constraintTop_toTopOf="@+id/preview_background_image_view"
-			app:layout_constraintVertical_bias="0.65"/>
-
 		<Button
 			android:id="@+id/preview_send_to_server_button"
 			android:layout_width="248dp"
@@ -91,23 +74,6 @@
 			app:layout_constraintRight_toRightOf="parent"
 			app:layout_constraintTop_toTopOf="@+id/preview_background_image_view"
 			app:layout_constraintVertical_bias="1.0"/>
-
-		<ImageButton
-			android:id="@+id/preview_woman_button"
-			android:layout_width="65dp"
-			android:layout_height="65dp"
-			android:layout_above="@+id/preview_retry_button"
-			android:layout_marginLeft="8dp"
-			android:layout_marginRight="8dp"
-			android:layout_toEndOf="@+id/preview_retry_button"
-			android:background="@drawable/woman"
-			android:contentDescription="@string/content_description_female_button"
-			app:layout_constraintBottom_toBottomOf="@+id/preview_background_image_view"
-			app:layout_constraintHorizontal_bias="0.6"
-			app:layout_constraintLeft_toRightOf="@+id/preview_man_button"
-			app:layout_constraintRight_toRightOf="parent"
-			app:layout_constraintTop_toTopOf="@+id/preview_background_image_view"
-			app:layout_constraintVertical_bias="0.65"/>
 
 		<ImageButton
 			android:id="@+id/preview_retry_button"

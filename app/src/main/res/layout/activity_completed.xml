@@ -5,99 +5,166 @@
   -->
 
 <android.support.constraint.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent">
 
-    <ImageView
-        android:id="@+id/completed_background_image_view"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:adjustViewBounds="false"
-        android:cropToPadding="false"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.0"
-        app:srcCompat="@color/original_gray" />
+	<ImageView
+		android:id="@+id/completed_background_image_view"
+		android:layout_width="0dp"
+		android:layout_height="0dp"
+		android:adjustViewBounds="false"
+		android:contentDescription="@string/content_description_background"
+		android:cropToPadding="false"
+		android:src="@color/original_gray"
+		app:layout_constraintBottom_toBottomOf="parent"
+		app:layout_constraintHorizontal_bias="0.0"
+		app:layout_constraintLeft_toLeftOf="parent"
+		app:layout_constraintRight_toRightOf="parent"
+		app:layout_constraintTop_toTopOf="parent"
+		app:layout_constraintVertical_bias="0.0"
+		app:srcCompat="@color/original_gray"/>
 
-    <Button
-        android:id="@+id/completed_setting_button"
-        android:layout_width="80dp"
-        android:layout_height="32dp"
-        android:layout_marginEnd="16dp"
-        android:layout_marginRight="16dp"
-        android:layout_marginTop="16dp"
-        android:background="@drawable/btn_long"
-        android:text="Setting"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:layout_editor_absoluteX="288dp" />
+	<Button
+		android:id="@+id/completed_setting_button"
+		android:layout_width="88dp"
+		android:layout_height="48dp"
+		android:layout_marginEnd="16dp"
+		android:layout_marginTop="16dp"
+		android:background="@drawable/btn_long"
+		android:text="@string/label_setting"
+		app:layout_constraintRight_toRightOf="parent"
+		app:layout_constraintTop_toTopOf="parent"
+		/>
 
-    <TextView
-        android:id="@+id/textView12"
-        android:layout_width="204dp"
-        android:layout_height="112dp"
-        android:layout_marginBottom="8dp"
-        android:layout_marginLeft="32dp"
-        android:layout_marginRight="32dp"
-        android:layout_marginTop="8dp"
-        android:text="OK!"
-        android:textAlignment="center"
-        android:textColor="@android:color/background_light"
-        android:textSize="96sp"
-        android:textStyle="bold"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.53"
-        app:layout_constraintBottom_toTopOf="@+id/next_shot_button"
-        android:layout_marginStart="32dp"
-        android:layout_marginEnd="32dp" />
+	<TextView
+		android:id="@+id/completed_ok_label"
+		android:layout_width="204dp"
+		android:layout_height="112dp"
+		android:layout_marginBottom="8dp"
+		android:layout_marginEnd="32dp"
+		android:layout_marginLeft="32dp"
+		android:layout_marginRight="32dp"
+		android:layout_marginStart="32dp"
+		android:layout_marginTop="8dp"
+		android:text="@string/label_ok"
+		android:textAlignment="center"
+		android:textColor="@android:color/background_light"
+		android:textSize="96sp"
+		android:textStyle="bold"
+		app:layout_constraintBottom_toTopOf="@+id/next_shot_button"
+		app:layout_constraintLeft_toLeftOf="parent"
+		app:layout_constraintRight_toRightOf="parent"
+		app:layout_constraintTop_toTopOf="parent"
+		app:layout_constraintVertical_bias="0.243"/>
 
-    <TextView
-        android:id="@+id/textView18"
-        android:layout_width="265dp"
-        android:layout_height="39dp"
-        android:layout_marginBottom="8dp"
-        android:layout_marginLeft="8dp"
-        android:layout_marginRight="8dp"
-        android:layout_marginTop="8dp"
-        android:text="Please take the next shot"
-        android:textAlignment="center"
-        android:textColor="@android:color/background_light"
-        android:textSize="18sp"
-        app:layout_constraintBottom_toTopOf="@+id/next_shot_button"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView12"
-        app:layout_constraintVertical_bias="0.07999998"
-        android:layout_marginStart="8dp"
-        android:layout_marginEnd="8dp" />
+	<TextView
+		android:id="@+id/completed_next_shot_label"
+		android:layout_width="265dp"
+		android:layout_height="39dp"
+		android:layout_marginBottom="8dp"
+		android:layout_marginEnd="8dp"
+		android:layout_marginLeft="8dp"
+		android:layout_marginRight="8dp"
+		android:layout_marginStart="8dp"
+		android:layout_marginTop="8dp"
+		android:text="@string/take_the_next_shot_label"
+		android:textAlignment="center"
+		android:textColor="@android:color/background_light"
+		android:textSize="18sp"
+		app:layout_constraintBottom_toTopOf="@+id/next_shot_button"
+		app:layout_constraintLeft_toLeftOf="parent"
+		app:layout_constraintRight_toRightOf="parent"
+		app:layout_constraintTop_toBottomOf="@+id/completed_ok_label"
+		app:layout_constraintVertical_bias="0.07999998"/>
 
-    <Button
-        android:id="@+id/next_shot_button"
-        android:layout_width="241dp"
-        android:layout_height="52dp"
-        android:layout_marginBottom="8dp"
-        android:layout_marginEnd="32dp"
-        android:layout_marginLeft="32dp"
-        android:layout_marginRight="32dp"
-        android:layout_marginStart="32dp"
-        android:layout_marginTop="8dp"
-        android:background="@drawable/btn_long"
-        android:text="Next Shot!"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/completed_background_image_view"
-        app:layout_constraintVertical_bias="0.8"
-        tools:layout_editor_absoluteX="81dp"
-        app:layout_constraintHorizontal_bias="0.508" />
+	<RadioGroup
+		android:id="@+id/complete_gender_radio_group"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_centerHorizontal="true"
+		android:layout_marginBottom="8dp"
+		android:layout_marginLeft="8dp"
+		android:layout_marginRight="8dp"
+		android:layout_marginTop="8dp"
+		android:orientation="horizontal"
+		app:layout_constraintBottom_toTopOf="@+id/complete_generation_radio_group"
+		app:layout_constraintLeft_toLeftOf="parent"
+		app:layout_constraintRight_toRightOf="parent"
+		app:layout_constraintTop_toBottomOf="@+id/completed_next_shot_label">
+
+		<RadioButton
+			android:id="@+id/complete_male_radio_button"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:buttonTint="@android:color/background_light"
+			android:checked="true"
+			android:text="@string/boy_label"
+			android:textColor="@android:color/background_light"/>
+
+		<RadioButton
+			android:id="@+id/complete_female_radio_button"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:buttonTint="@android:color/background_light"
+			android:text="@string/girl_label"
+			android:textColor="@android:color/background_light"/>
+	</RadioGroup>
+
+	<RadioGroup
+		android:id="@+id/complete_generation_radio_group"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginBottom="51dp"
+		android:layout_marginLeft="8dp"
+		android:layout_marginRight="8dp"
+		android:orientation="horizontal"
+		app:layout_constraintBottom_toTopOf="@+id/next_shot_button"
+		app:layout_constraintHorizontal_bias="0.502"
+		app:layout_constraintLeft_toLeftOf="parent"
+		app:layout_constraintRight_toRightOf="parent">
+
+		<RadioButton
+			android:id="@+id/complete_adult_radio_button"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:buttonTint="@android:color/background_light"
+			android:checked="true"
+			android:text="@string/adult_label"
+			android:textColor="@android:color/background_light"/>
+
+		<RadioButton
+			android:id="@+id/complete_child_radio_button"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:buttonTint="@android:color/background_light"
+			android:text="@string/child_label"
+			android:textColor="@android:color/background_light"/>
+	</RadioGroup>
+
+	<Button
+		android:id="@+id/next_shot_button"
+		android:layout_width="241dp"
+		android:layout_height="52dp"
+		android:layout_marginBottom="8dp"
+		android:layout_marginEnd="32dp"
+		android:layout_marginLeft="32dp"
+		android:layout_marginRight="32dp"
+		android:layout_marginStart="32dp"
+		android:layout_marginTop="8dp"
+		android:background="@drawable/btn_long"
+		android:text="@string/next_shot_button_label"
+		app:layout_constraintBottom_toBottomOf="parent"
+		app:layout_constraintLeft_toLeftOf="parent"
+		app:layout_constraintRight_toRightOf="parent"
+		app:layout_constraintTop_toTopOf="@+id/completed_background_image_view"
+		app:layout_constraintVertical_bias="0.837"
+		/>
 
 
 </android.support.constraint.ConstraintLayout>

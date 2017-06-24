@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest package="filter_camera.zyxw.com.filtercamera"
-		  xmlns:android="http://schemas.android.com/apk/res/android">
+          xmlns:android="http://schemas.android.com/apk/res/android">
 
 	<uses-permission android:name="android.permission.CAMERA"/>
 	<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
@@ -23,27 +23,32 @@
 		android:theme="@style/AppTheme">
 		<activity
 			android:name=".camera2.CameraActivity"
+			android:launchMode="singleInstance"
 			android:screenOrientation="sensorPortrait">
 		</activity>
 		<activity
 			android:name=".spectaculum.SpectaculumActivity"
+			android:launchMode="singleInstance"
+			android:screenOrientation="sensorPortrait">
+		</activity>
+		<activity
+			android:name=".settings.SettingActivity"
+			android:launchMode="singleInstance"
+			android:screenOrientation="sensorPortrait">
+		</activity>
+		<activity
+			android:name=".preview.PreviewActivity"
+			android:launchMode="singleInstance"
+			android:screenOrientation="sensorPortrait">
+		</activity>
+		<activity
+			android:name=".CompletedActivity"
+			android:launchMode="singleInstance"
 			android:screenOrientation="sensorPortrait">
 			<intent-filter>
 				<action android:name="android.intent.action.MAIN"/>
 				<category android:name="android.intent.category.LAUNCHER"/>
 			</intent-filter>
-		</activity>
-		<activity
-			android:name=".settings.SettingActivity"
-			android:screenOrientation="sensorPortrait">
-		</activity>
-		<activity
-			android:name=".preview.PreviewActivity"
-			android:screenOrientation="sensorPortrait">
-		</activity>
-		<activity
-			android:name=".CompletedActivity"
-			android:screenOrientation="sensorPortrait">
 		</activity>
 	</application>
 
