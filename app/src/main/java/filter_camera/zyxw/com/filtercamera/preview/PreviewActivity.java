@@ -21,6 +21,8 @@ import com.androidnetworking.interfaces.OkHttpResponseAndStringRequestListener;
 import com.androidnetworking.interfaces.UploadProgressListener;
 import com.kaopiz.kprogresshud.KProgressHUD;
 
+import net.protyposis.android.spectaculum.PipelineResolution;
+
 import java.io.File;
 
 import butterknife.BindView;
@@ -32,6 +34,7 @@ import filter_camera.zyxw.com.filtercamera.application.ApplicationProcess;
 import filter_camera.zyxw.com.filtercamera.application.Gender;
 import filter_camera.zyxw.com.filtercamera.application.Generation;
 import filter_camera.zyxw.com.filtercamera.settings.Settings;
+import filter_camera.zyxw.com.filtercamera.view.OverPanImageView;
 import okhttp3.Response;
 
 /**
@@ -48,6 +51,7 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 
 	private Settings settings;
 	private ApplicationProcess appProcess;
+	private Handler handler;
 
 	@Override
 	protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -57,20 +61,32 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 
 		settings = Settings.sharedSettings(this);
 		appProcess = ApplicationProcess.sharedProcess();
+		handler = new Handler();
 
 		ApplicationProcess applicationProcess = ApplicationProcess.sharedProcess();
-		Bitmap bitmap = applicationProcess.getPhoto();
+		Bitmap bitmap = applicationProcess.popPhoto();
 		assert bitmap != null;
 
 		resultImageView.setImageBitmap(bitmap);
-
-		// set OnFrameCapturedCallback
-		OnCapturedFrameSavedCallback frameCapturedCallback = new OnCapturedFrameSavedCallback(this, "temp2", this);
-		frameCapturedCallback.setHandler(new Handler());
-		resultImageView.setOnFrameCapturedCallback(frameCapturedCallback);
-
+		resultImageView.setPipelineResolution(PipelineResolution.VIEW);
+		resultImageView.setOnFrameCapturedCallback(new OnCapturedFrameSavedCallback(this, "temp2", this));
 		resultImageView.setOverPanFactor(1.2f);
 		resultImageView.setMinZoomLevel(.8f);
+
+//		 TODO testing
+//		((ViewGroup) backgroundImageView.getParent()).removeView(backgroundImageView);
+	}
+
+	@Override
+	protected void onPause() {
+		super.onPause();
+		resultImageView.onPause();
+	}
+
+	@Override
+	protected void onResume() {
+		super.onResume();
+		resultImageView.onResume();
 	}
 
 	@OnClick(R.id.preview_retry_button)
@@ -97,25 +113,32 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 				.setLabel("Please Wait")
 				.setDetailsLabel("Uploading")
 				.setCancellable(false)
+				.setMaxProgress(100)
 				.show();
 
 		AndroidNetworking.upload(url)
-				.addMultipartFile(getString(R.string.key_file_photo), path)
+				.addMultipartFile("theFile", path)
 				.addMultipartParameter(appProcess.getGender().postKey(), appProcess.getGender().postValue().toString())
 				.addMultipartParameter(appProcess.getGeneration().postKey(), appProcess.getGeneration().postValue().toString())
 				.build()
 				.setUploadProgressListener(new UploadProgressListener() {
 					@Override
 					public void onProgress(long bytesUploaded, long totalBytes) {
-//						Log.v(getClass().getSimpleName(), String.format("upload progress: %d/%d (%d%%)", bytesUploaded, totalBytes, 100 * bytesUploaded / totalBytes));
-						hud.setMaxProgress((int) (totalBytes / 1024L)).setProgress((int) (bytesUploaded / 1024L));
+						int percentage = (int) (100 * bytesUploaded / totalBytes);
+//						Log.v(getClass().getSimpleName(), String.format("upload progress: %d/%d (%d%%)", bytesUploaded, totalBytes, percentage));
+						hud.setProgress(percentage);
 					}
 				}).getAsOkHttpResponseAndString(new OkHttpResponseAndStringRequestListener() {
 			@Override
 			public void onResponse(Response okHttpResponse, String response) {
 				hud.dismiss();
-				Intent intent = new Intent(context, CompletedActivity.class).setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP).putExtra("is ok", true);
-				startActivity(intent);
+				handler.post(new Runnable() {
+					@Override
+					public void run() {
+						Intent intent = new Intent(context, CompletedActivity.class).setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP).putExtra("is ok", true);
+						startActivity(intent);
+					}
+				});
 			}
 
 			@Override

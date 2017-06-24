@@ -48,15 +48,14 @@ public class CompletedActivity extends AppCompatActivity {
 		setContentView(R.layout.activity_completed);
 		ButterKnife.bind(this);
 
+		completedOkLabel.setVisibility(View.INVISIBLE);
+
 		// blinking animation
 		Animation anim = new AlphaAnimation(1f, .2f);
 		anim.setDuration(800);
 		anim.setRepeatCount(Animation.INFINITE);
 		anim.setRepeatMode(Animation.REVERSE);
 		completedNextShotLabel.startAnimation(anim);
-
-		boolean isUploadingOk = getIntent().getBooleanExtra("is ok", false);
-		completedOkLabel.setVisibility(isUploadingOk ? View.VISIBLE : View.INVISIBLE);
 
 		applicationProcess = ApplicationProcess.sharedProcess();
 	}
@@ -86,6 +85,14 @@ public class CompletedActivity extends AppCompatActivity {
 				completeChildRadioButton.setChecked(true);
 				break;
 		}
+	}
+
+	@Override
+	protected void onNewIntent(Intent intent) {
+		super.onNewIntent(intent);
+
+		boolean isUploadingOk = intent.getBooleanExtra("is ok", false);
+		completedOkLabel.setVisibility(isUploadingOk ? View.VISIBLE : View.INVISIBLE);
 	}
 
 	@OnClick(R.id.completed_setting_button)

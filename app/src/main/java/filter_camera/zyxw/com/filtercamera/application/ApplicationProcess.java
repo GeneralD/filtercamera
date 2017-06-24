@@ -88,4 +88,22 @@ public class ApplicationProcess {
 	public void setPhoto(Bitmap photo) {
 		this.photo = photo;
 	}
+
+	/**
+	 * Pop photo bitmap.
+	 *
+	 * @return the bitmap
+	 */
+	public Bitmap popPhoto() {
+		Bitmap photo = getPhoto();
+		removePhoto();
+		return photo;
+	}
+
+	/**
+	 * Remove photo.
+	 */
+	public void removePhoto() {
+		photo = null;
+	}
 }

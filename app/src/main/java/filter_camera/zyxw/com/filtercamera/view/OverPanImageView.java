@@ -1,9 +1,9 @@
 /*
- * Created by Yumenosuke Koukata on 6/23/2017.
+ * Created by Yumenosuke Koukata on 6/24/2017.
  * Copyright (c) 2017 ZYXW. All rights reserved.
  */
 
-package filter_camera.zyxw.com.filtercamera.preview;
+package filter_camera.zyxw.com.filtercamera.view;
 
 import android.content.Context;
 import android.support.annotation.FloatRange;
@@ -20,7 +20,7 @@ import net.protyposis.android.spectaculum.LibraryHelper;
  * @since 2017/06/23
  */
 
-class OverPanImageView extends ImageView {
+public class OverPanImageView extends ImageView {
 	private ScaleGestureDetector scaleGestureDetector;
 	private GestureDetector gestureDetector;
 
@@ -129,4 +129,5 @@ class OverPanImageView extends ImageView {
 	public void setOverPanFactor(@FloatRange(from = 1f, to = 2f) float overPanFactor) {
 		this.overPanFactor = overPanFactor;
 	}
+
 }

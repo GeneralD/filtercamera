@@ -23,6 +23,7 @@ class CustomFilterShaderProgram extends TextureShaderProgram {
 
 	public CustomFilterShaderProgram() {
 		super("fs_custom.glsl");
+//		super("fs_custom_rounded.glsl");
 
 		mColorHandle = GLES20.glGetUniformLocation(mProgramHandle, "color");
 		GLUtils.checkError("glGetUniformLocation color");

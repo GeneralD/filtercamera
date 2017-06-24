@@ -5,11 +5,6 @@
 
 package filter_camera.zyxw.com.filtercamera.application;
 
-import android.content.res.Resources;
-import android.support.annotation.StringRes;
-
-import filter_camera.zyxw.com.filtercamera.R;
-
 public enum Gender implements ServerPostParameter<Integer> {
 	None,
 	Man,
@@ -30,10 +25,6 @@ public enum Gender implements ServerPostParameter<Integer> {
 
 	@Override
 	public String postKey() {
-		return getString(R.string.key_string_gender);
-	}
-
-	private String getString(@StringRes int res) {
-		return Resources.getSystem().getString(res);
+		return "type";
 	}
 }

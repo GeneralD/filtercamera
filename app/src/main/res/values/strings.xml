@@ -33,4 +33,6 @@
 	<string name="girl_label">Girl</string>
 	<string name="child_label">Child</string>
 	<string name="adult_label">Adult</string>
+	<string name="content_description_horizontal_bar">Horizontal Bar</string>
+	<string name="content_description_camera_view">Camera View</string>
 </resources>

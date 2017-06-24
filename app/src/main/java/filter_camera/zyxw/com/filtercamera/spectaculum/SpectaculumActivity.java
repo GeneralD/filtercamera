@@ -13,6 +13,7 @@ import android.os.Handler;
 import android.util.Log;
 
 import net.protyposis.android.spectaculum.CameraView;
+import net.protyposis.android.spectaculum.PipelineResolution;
 import net.protyposis.android.spectaculum.SpectaculumView;
 import net.protyposis.android.spectaculum.effects.NoEffect;
 
@@ -40,7 +41,8 @@ public class SpectaculumActivity extends Activity {
 		setContentView(R.layout.activity_spectaculum);
 		ButterKnife.bind(this);
 
-		cameraView.setSoundEffectsEnabled(true);
+		cameraView.setPipelineResolution(PipelineResolution.VIEW);
+		cameraView.setTouchEnabled(true);
 
 		// when frame captured, call next activity from main thread.
 		final Handler handler = new Handler();
@@ -64,7 +66,6 @@ public class SpectaculumActivity extends Activity {
 		// add filter effects
 		CustomFilterEffect customFilterEffect = new CustomFilterEffect(settings);
 		cameraView.addEffect(new NoEffect(), customFilterEffect);
-		cameraView.setTouchEnabled(true);
 		cameraView.selectEffect(EFFECT_INDEX_CUSTOM_FILTER_EFFECT);
 	}
 

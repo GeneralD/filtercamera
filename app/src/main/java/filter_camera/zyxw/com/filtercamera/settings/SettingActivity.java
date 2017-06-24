@@ -9,11 +9,8 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.support.annotation.Nullable;
 import android.support.v7.app.AppCompatActivity;
-import android.text.InputFilter;
-import android.text.Spanned;
 import android.view.View;
 import android.widget.CheckBox;
-import android.widget.EditText;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -26,6 +23,7 @@ import butterknife.BindView;
 import butterknife.ButterKnife;
 import butterknife.OnClick;
 import filter_camera.zyxw.com.filtercamera.R;
+import filter_camera.zyxw.com.filtercamera.view.Ipv4AddressEditText;
 import okhttp3.Response;
 
 /**
@@ -34,11 +32,11 @@ import okhttp3.Response;
  */
 public class SettingActivity extends AppCompatActivity {
 	@BindView(R.id.settings_ip_edit_text)
-	EditText ipEditText;
+	Ipv4AddressEditText ipAddressEditText;
 	@BindView(R.id.settings_focus_checkbox)
 	CheckBox focusCheckbox;
 	@BindView(R.id.settings_focus_seekber)
-	SeekBar focusSeekber;
+	SeekBar focusSeekbar;
 	@BindView(R.id.settings_exposure_checkbox)
 	CheckBox exposureCheckbox;
 	@BindView(R.id.settings_exposure_seekbar)
@@ -52,48 +50,57 @@ public class SettingActivity extends AppCompatActivity {
 	@BindView(R.id.settings_blue_seekbar)
 	SeekBar blueSeekbar;
 
+	private Settings settings;
+
 	@Override
 	protected void onCreate(@Nullable Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_settings);
 		ButterKnife.bind(this);
 
-		Settings settings = Settings.sharedSettings(this);
-		ipEditText.setText(settings.ip, TextView.BufferType.EDITABLE);
+		settings = Settings.sharedSettings(this);
+	}
+
+	@Override
+	protected void onResume() {
+		super.onResume();
+
+		ipAddressEditText.setText(settings.ip, TextView.BufferType.EDITABLE);
 		focusCheckbox.setChecked(settings.autoFocus);
-		focusSeekber.setProgress(settings.focus);
+		focusSeekbar.setProgress(settings.focus);
 		exposureCheckbox.setChecked(settings.autoExpose);
 		exposureSeekbar.setProgress(settings.expose);
 		colorCheckbox.setChecked(settings.autoColor);
 		redSeekbar.setProgress(settings.red);
 		greenSeekbar.setProgress(settings.green);
 		blueSeekbar.setProgress(settings.blue);
+	}
 
-		// set filter to let it accept user input only its format is [ip]:[port]
-		ipEditText.setFilters(new InputFilter[]{new InputFilter() {
-			@Override
-			public CharSequence filter(CharSequence source, int start, int end, Spanned dest, int dstart, int dend) {
-				if (end > start) {
-					String destTxt = dest.toString();
-					String resultingTxt = destTxt.substring(0, dstart) +
-							source.subSequence(start, end) +
-							destTxt.substring(dend);
-					if (!resultingTxt.matches("^\\d{1,3}(\\.(\\d{1,3}(\\.(\\d{1,3}(\\.(\\d{1,3})?)?)?)?)?)?"))
-						return "";
-					else {
-						String[] splits = resultingTxt.split("\\.");
-						for (int i = 0; i < splits.length; i++) if (Integer.valueOf(splits[i]) > 255) return "";
-					}
-				}
-				return null;
-			}
-		}});
+	@Override
+	protected void onPause() {
+		super.onPause();
+
+		settings.ip = ipAddressEditText.getText().toString();
+		settings.focus = focusSeekbar.getProgress();
+		settings.autoFocus = focusCheckbox.isChecked();
+		settings.expose = exposureSeekbar.getProgress();
+		settings.autoExpose = exposureCheckbox.isChecked();
+		settings.red = redSeekbar.getProgress();
+		settings.green = greenSeekbar.getProgress();
+		settings.blue = blueSeekbar.getProgress();
+		settings.autoColor = colorCheckbox.isChecked();
+		settings.save(this);
+	}
+
+	@OnClick(R.id.settings_ok_button)
+	public void close(View view) {
+		finish();
 	}
 
 	@OnClick(R.id.settings_check_button)
 	public void checkIP(View view) {
 		final Handler handler = new Handler();
-		String url = String.format("http://%s/add_photo.php", ipEditText.getText());
+		String url = String.format("http://%s/add_photo.php", ipAddressEditText.getText());
 		AndroidNetworking.get(url).build().getAsOkHttpResponse(new OkHttpResponseListener() {
 			@Override
 			public void onResponse(final Response response) {
@@ -114,23 +121,6 @@ public class SettingActivity extends AppCompatActivity {
 				Toast.makeText(getApplicationContext(), "Connection to the address has a problem.", Toast.LENGTH_SHORT).show();
 			}
 		});
-	}
-
-	@OnClick(R.id.settings_ok_button)
-	public void close(View view) {
-		Settings settings = Settings.sharedSettings(this);
-		settings.ip = ipEditText.getText().toString();
-		settings.focus = focusSeekber.getProgress();
-		settings.autoFocus = focusCheckbox.isChecked();
-		settings.expose = exposureSeekbar.getProgress();
-		settings.autoExpose = exposureCheckbox.isChecked();
-		settings.red = redSeekbar.getProgress();
-		settings.green = greenSeekbar.getProgress();
-		settings.blue = blueSeekbar.getProgress();
-		settings.autoColor = colorCheckbox.isChecked();
-		settings.save(this);
-
-		finish();
 	}
 
 }

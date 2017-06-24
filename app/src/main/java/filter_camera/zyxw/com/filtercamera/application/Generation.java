@@ -5,11 +5,6 @@
 
 package filter_camera.zyxw.com.filtercamera.application;
 
-import android.content.res.Resources;
-import android.support.annotation.StringRes;
-
-import filter_camera.zyxw.com.filtercamera.R;
-
 /**
  * @author yumenosuke-k
  * @since 2017/06/20
@@ -35,10 +30,6 @@ public enum Generation implements ServerPostParameter<Integer> {
 
 	@Override
 	public String postKey() {
-		return getString(R.string.key_string_generation);
-	}
-
-	private String getString(@StringRes int res) {
-		return Resources.getSystem().getString(res);
+		return "face";
 	}
 }

@@ -1,9 +1,9 @@
 /*
- * Created by Yumenosuke Koukata on 6/23/2017.
+ * Created by Yumenosuke Koukata on 6/24/2017.
  * Copyright (c) 2017 ZYXW. All rights reserved.
  */
 
-package filter_camera.zyxw.com.filtercamera;
+package filter_camera.zyxw.com.filtercamera.view;
 
 import android.content.Context;
 import android.util.AttributeSet;
@@ -11,6 +11,7 @@ import android.util.Log;
 
 import java.util.Random;
 
+import filter_camera.zyxw.com.filtercamera.R;
 import filter_camera.zyxw.com.filtercamera.application.ApplicationProcess;
 import filter_camera.zyxw.com.filtercamera.application.Gender;
 import filter_camera.zyxw.com.filtercamera.application.Generation;
