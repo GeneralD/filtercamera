@@ -54,6 +54,7 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 	private Settings settings;
 	private ApplicationProcess appProcess;
 	private Handler handler;
+	private KProgressHUD hud;
 
 	@Override
 	protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -73,11 +74,6 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 			}
 		});
 
-		ApplicationProcess applicationProcess = ApplicationProcess.sharedProcess();
-		Bitmap bitmap = applicationProcess.popPhoto();
-		assert bitmap != null;
-
-		resultImageView.setImageBitmap(bitmap);
 		resultImageView.setPipelineResolution(PipelineResolution.VIEW);
 		resultImageView.setOnFrameCapturedCallback(new OnCapturedFrameProcessedCallback(this, "temp2", this));
 		resultImageView.setOverPanFactor(1.2f);
@@ -94,6 +90,12 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 	protected void onResume() {
 		super.onResume();
 		resultImageView.onResume();
+
+		// set image
+		ApplicationProcess applicationProcess = ApplicationProcess.sharedProcess();
+		Bitmap bitmap = applicationProcess.getPhoto();
+		assert bitmap != null;
+		resultImageView.setImageBitmap(bitmap);
 	}
 
 	@OnClick(R.id.preview_retry_button)
@@ -109,20 +111,20 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 		}
 
 		resultImageView.captureFrame();
-	}
 
-	@Override
-	public void onCompleted(final File path, boolean success) {
-		final Context context = this;
-		final String url = String.format("http://%s/add_photo.php", settings.ip);
-
-		final KProgressHUD hud = KProgressHUD.create(context)
+		hud = KProgressHUD.create(this)
 				.setStyle(KProgressHUD.Style.ANNULAR_DETERMINATE)
 				.setLabel("Please Wait")
 				.setDetailsLabel("Uploading")
 				.setCancellable(false)
 				.setMaxProgress(100)
 				.show();
+	}
+
+	@Override
+	public void onCompleted(final File path, boolean success) {
+		final Context context = this;
+		final String url = String.format("http://%s/add_photo.php", settings.ip);
 
 		AndroidNetworking.upload(url)
 				.addMultipartFile("theFile", path)
@@ -145,6 +147,7 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 					public void run() {
 						Intent intent = new Intent(context, CompletedActivity.class).setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP).putExtra("is ok", true);
 						startActivity(intent);
+						appProcess.releasePhoto();
 					}
 				});
 			}

@@ -33,10 +33,10 @@ import okhttp3.Response;
 public class SettingActivity extends AppCompatActivity {
 	@BindView(R.id.settings_ip_edit_text)
 	Ipv4AddressEditText ipAddressEditText;
-	@BindView(R.id.settings_focus_checkbox)
-	CheckBox focusCheckbox;
-	@BindView(R.id.settings_focus_seekber)
-	SeekBar focusSeekbar;
+//	@BindView(R.id.settings_focus_checkbox)
+//	CheckBox focusCheckbox;
+//	@BindView(R.id.settings_focus_seekber)
+//	SeekBar focusSeekbar;
 	@BindView(R.id.settings_exposure_checkbox)
 	CheckBox exposureCheckbox;
 	@BindView(R.id.settings_exposure_seekbar)
@@ -66,8 +66,8 @@ public class SettingActivity extends AppCompatActivity {
 		super.onResume();
 
 		ipAddressEditText.setText(settings.ip, TextView.BufferType.EDITABLE);
-		focusCheckbox.setChecked(settings.autoFocus);
-		focusSeekbar.setProgress(settings.focus);
+//		focusCheckbox.setChecked(settings.autoFocus);
+//		focusSeekbar.setProgress(settings.focus);
 		exposureCheckbox.setChecked(settings.autoExpose);
 		exposureSeekbar.setProgress(settings.expose);
 		colorCheckbox.setChecked(settings.autoColor);
@@ -81,8 +81,8 @@ public class SettingActivity extends AppCompatActivity {
 		super.onPause();
 
 		settings.ip = ipAddressEditText.getText().toString();
-		settings.focus = focusSeekbar.getProgress();
-		settings.autoFocus = focusCheckbox.isChecked();
+//		settings.focus = focusSeekbar.getProgress();
+//		settings.autoFocus = focusCheckbox.isChecked();
 		settings.expose = exposureSeekbar.getProgress();
 		settings.autoExpose = exposureCheckbox.isChecked();
 		settings.red = redSeekbar.getProgress();

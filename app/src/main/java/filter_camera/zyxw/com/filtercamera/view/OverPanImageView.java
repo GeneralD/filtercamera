@@ -6,6 +6,8 @@
 package filter_camera.zyxw.com.filtercamera.view;
 
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.os.Handler;
 import android.support.annotation.FloatRange;
 import android.util.AttributeSet;
 import android.view.GestureDetector;
@@ -14,6 +16,7 @@ import android.view.ScaleGestureDetector;
 
 import net.protyposis.android.spectaculum.ImageView;
 import net.protyposis.android.spectaculum.LibraryHelper;
+import net.protyposis.android.spectaculum.gles.GLRenderer;
 
 /**
  * @author yumenosuke-k
@@ -27,6 +30,8 @@ public class OverPanImageView extends ImageView {
 	private float minZoomLevel = 1f;
 	private float overPanFactor = 1f;
 	private boolean capturingFrame = false;
+
+	private Bitmap mBitmap;
 
 	public OverPanImageView(Context context) {
 		super(context);
@@ -111,6 +116,41 @@ public class OverPanImageView extends ImageView {
 		boolean event1 = scaleGestureDetector.onTouchEvent(event);
 		boolean event2 = gestureDetector.onTouchEvent(event);
 		return event1 || event2;
+	}
+
+	/**
+	 * See: {@link #captureFrame()}
+	 */
+	@Override
+	public void setImageBitmap(Bitmap bitmap) {
+		super.setImageBitmap(bitmap);
+		mBitmap = bitmap;
+	}
+
+	/**
+	 * {@link #captureFrame()} and {@link #setImageBitmap(Bitmap)} are overridden to fix a bug.<br>
+	 * about the bug:<br>
+	 * If activity has an instance of view extends {@link #SpectaculumView} have not been destroyed and {@link #setImageBitmap(Bitmap)} is called in next activity's onCreate methods,
+	 * and {@link #captureFrame()} is called without calling {@link #setPan(float, float)} or {@link #setZoom(float)} by any user touch, captured bitmap will be black.<br>
+	 * Memo:<br>
+	 * I tried to call {@link #setPan(float, float)}, {@link #setZoom(float)} or {@link #requestRender(GLRenderer.RenderRequest)} before calling {@link #captureFrame()}, but not effective.<br>
+	 * I also tried to occur touch event programmatically, but...<br>
+	 * TODO Fix this problem
+	 */
+	@Override
+	public void captureFrame() {
+		float x = getPanX();
+		float y = getPanY();
+		setImageBitmap(mBitmap);
+		setPan(x, y);
+
+		new Handler().postDelayed(new Runnable() {
+			@Override
+			public void run() {
+				OverPanImageView.super.captureFrame();
+			}
+		}, 1000);
+
 	}
 
 	@FloatRange(from = 0f, to = 1f, fromInclusive = false)

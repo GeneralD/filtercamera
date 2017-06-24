@@ -86,24 +86,14 @@ public class ApplicationProcess {
 	 * @param photo the photo
 	 */
 	public void setPhoto(Bitmap photo) {
+		if (this.photo != photo) releasePhoto();
 		this.photo = photo;
 	}
 
 	/**
-	 * Pop photo bitmap.
-	 *
-	 * @return the bitmap
+	 * Release photo.
 	 */
-	public Bitmap popPhoto() {
-		Bitmap photo = getPhoto();
-		removePhoto();
-		return photo;
-	}
-
-	/**
-	 * Remove photo.
-	 */
-	public void removePhoto() {
-		photo = null;
+	public void releasePhoto() {
+		if (photo != null && !photo.isRecycled()) photo.recycle();
 	}
 }
