@@ -79,7 +79,7 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 
 		resultImageView.setImageBitmap(bitmap);
 		resultImageView.setPipelineResolution(PipelineResolution.VIEW);
-		resultImageView.setOnFrameCapturedCallback(new OnCapturedFrameSavedCallback(this, "temp2", this));
+		resultImageView.setOnFrameCapturedCallback(new OnCapturedFrameProcessedCallback(this, "temp2", this));
 		resultImageView.setOverPanFactor(1.2f);
 		resultImageView.setMinZoomLevel(.8f);
 	}
