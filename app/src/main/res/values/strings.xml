@@ -1,5 +1,5 @@
 <resources>
-	<string name="app_name">CameraFilter</string>
+	<string name="app_name">Camera</string>
 	<string name="decrease_symbol" translatable="false">-</string>
 	<string name="increase_symbol" translatable="false">+</string>
 	<string name="label_check">Check</string>
