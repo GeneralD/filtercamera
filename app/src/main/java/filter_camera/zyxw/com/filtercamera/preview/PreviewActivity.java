@@ -12,7 +12,8 @@ import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.os.Handler;
 import android.support.annotation.Nullable;
-import android.widget.ImageView;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Toast;
 
 import com.androidnetworking.AndroidNetworking;
@@ -35,6 +36,7 @@ import filter_camera.zyxw.com.filtercamera.application.Gender;
 import filter_camera.zyxw.com.filtercamera.application.Generation;
 import filter_camera.zyxw.com.filtercamera.settings.Settings;
 import filter_camera.zyxw.com.filtercamera.view.OverPanImageView;
+import filter_camera.zyxw.com.filtercamera.view.PhotoFrameView;
 import okhttp3.Response;
 
 /**
@@ -47,7 +49,7 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 	@BindView(R.id.preview_result_image_view)
 	OverPanImageView resultImageView;
 	@BindView(R.id.preview_background_image_view)
-	ImageView backgroundImageView;
+	PhotoFrameView photoFrameView;
 
 	private Settings settings;
 	private ApplicationProcess appProcess;
@@ -63,6 +65,14 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 		appProcess = ApplicationProcess.sharedProcess();
 		handler = new Handler();
 
+		resultImageView.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+			@Override
+			public void onLayoutChange(View v, int left, int top, int right, int bottom, int oldLeft, int oldTop, int oldRight, int oldBottom) {
+				ViewGroup.LayoutParams p = v.getLayoutParams();
+				photoFrameView.setLayoutParams(p);
+			}
+		});
+
 		ApplicationProcess applicationProcess = ApplicationProcess.sharedProcess();
 		Bitmap bitmap = applicationProcess.popPhoto();
 		assert bitmap != null;
@@ -72,9 +82,6 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 		resultImageView.setOnFrameCapturedCallback(new OnCapturedFrameSavedCallback(this, "temp2", this));
 		resultImageView.setOverPanFactor(1.2f);
 		resultImageView.setMinZoomLevel(.8f);
-
-//		 TODO testing
-//		((ViewGroup) backgroundImageView.getParent()).removeView(backgroundImageView);
 	}
 
 	@Override
@@ -100,6 +107,7 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 			Toast.makeText(this, R.string.message_tell_gender, Toast.LENGTH_LONG).show();
 			return;
 		}
+
 		resultImageView.captureFrame();
 	}
 

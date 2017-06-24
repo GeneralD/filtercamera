@@ -26,6 +26,7 @@ public class OverPanImageView extends ImageView {
 
 	private float minZoomLevel = 1f;
 	private float overPanFactor = 1f;
+	private boolean capturingFrame = false;
 
 	public OverPanImageView(Context context) {
 		super(context);

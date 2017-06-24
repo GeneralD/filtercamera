@@ -11,8 +11,9 @@
 	android:layout_height="match_parent">
 
 	<RelativeLayout
-		android:layout_width="wrap_content"
-		android:layout_height="wrap_content"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:background="@android:color/black"
 		app:layout_constraintBottom_toBottomOf="parent"
 		app:layout_constraintHorizontal_bias="0.0"
 		app:layout_constraintLeft_toLeftOf="parent"
@@ -34,29 +35,34 @@
 			app:layout_constraintTop_toTopOf="parent"
 			app:layout_constraintVertical_bias="0.0"/>
 
-		<TextView
-			android:id="@+id/textView"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:layout_below="@+id/preview_result_image_view"
-			android:layout_centerHorizontal="true"
-			android:layout_marginTop="15dp"
-			android:text="@string/preview_label"
-			android:textColor="@android:color/background_light"
-			android:textSize="30sp"
-			app:layout_constraintBottom_toBottomOf="@+id/preview_background_image_view"
-			app:layout_constraintLeft_toLeftOf="parent"
-			app:layout_constraintRight_toRightOf="parent"
-			app:layout_constraintTop_toTopOf="parent"
-			app:layout_constraintVertical_bias="0.02"/>
-
 		<filter_camera.zyxw.com.filtercamera.view.PhotoFrameView
 			android:id="@+id/preview_background_image_view"
 			android:layout_width="match_parent"
 			android:layout_height="match_parent"
+			android:layout_alignParentBottom="true"
+			android:layout_alignParentEnd="true"
+			android:layout_alignParentStart="true"
+			android:layout_alignParentTop="true"
+			android:adjustViewBounds="false"
 			android:contentDescription="@string/content_description_photo_frame"
-			android:scaleType="centerCrop"
-			/>
+			android:cropToPadding="false"
+			android:scaleType="centerInside"/>
+
+		<TextView
+			android:id="@+id/textView"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_alignParentTop="true"
+			android:layout_centerHorizontal="true"
+			android:layout_marginTop="23dp"
+			android:text="@string/preview_label"
+			android:textColor="@android:color/background_light"
+			android:textSize="30sp"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintLeft_toLeftOf="parent"
+			app:layout_constraintRight_toRightOf="parent"
+			app:layout_constraintTop_toTopOf="parent"
+			app:layout_constraintVertical_bias="0.02"/>
 
 		<Button
 			android:id="@+id/preview_send_to_server_button"
@@ -66,11 +72,11 @@
 			android:layout_centerHorizontal="true"
 			android:background="@drawable/btn_long"
 			android:text="@string/send_to_server_label"
-			app:layout_constraintBottom_toBottomOf="@+id/preview_background_image_view"
+			app:layout_constraintBottom_toBottomOf="parent"
 			app:layout_constraintHorizontal_bias="0.625"
 			app:layout_constraintLeft_toLeftOf="parent"
 			app:layout_constraintRight_toRightOf="parent"
-			app:layout_constraintTop_toTopOf="@+id/preview_background_image_view"
+			app:layout_constraintTop_toTopOf="parent"
 			app:layout_constraintVertical_bias="1.0"/>
 
 		<ImageButton
@@ -88,6 +94,7 @@
 			app:layout_constraintRight_toRightOf="parent"
 			app:layout_constraintTop_toTopOf="@+id/preview_result_image_view"
 			app:layout_constraintVertical_bias="0.95"/>
+
 	</RelativeLayout>
 
 </android.support.constraint.ConstraintLayout>
