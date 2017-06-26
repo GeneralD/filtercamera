@@ -38,6 +38,7 @@ public class PhotoFrameView extends android.support.v7.widget.AppCompatImageView
 	}
 
 	private void init() {
+		setScaleType(ScaleType.FIT_CENTER);
 		if (isInEditMode()) {
 			setRandomImage();
 		} else {

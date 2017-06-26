@@ -7,9 +7,7 @@ package filter_camera.zyxw.com.filtercamera.preview;
 
 import android.content.Context;
 import android.graphics.Bitmap;
-import android.os.Environment;
 import android.util.Log;
-import android.widget.Toast;
 
 import net.protyposis.android.spectaculum.SpectaculumView;
 
@@ -47,17 +45,16 @@ public class OnCapturedFrameSavedCallback implements SpectaculumView.OnFrameCapt
 
 	@Override
 	public void onFrameCaptured(Bitmap bitmap) {
-		final File targetFile = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES),
-				mFileNamePrefix + System.currentTimeMillis() + ".png");
-		final boolean result = saveBitmapToFile(bitmap, targetFile);
-		if (result) Toast.makeText(mContext, "Saved frame to " + targetFile.getPath(), Toast.LENGTH_LONG).show();
-		else Toast.makeText(mContext, "Failed saving frame", Toast.LENGTH_LONG).show();
-		if (onSavingImageCompletedListener != null) onSavingImageCompletedListener.onCompleted(targetFile, result);
+		String name = mFileNamePrefix + System.currentTimeMillis() + ".png";
+		final boolean result = saveBitmapToFile(bitmap, name);
+		File path = mContext.getFileStreamPath(name);
+		if (onSavingImageCompletedListener != null) onSavingImageCompletedListener.onCompleted(path, result);
 	}
 
-	private boolean saveBitmapToFile(Bitmap bitmap, File file) {
+	private boolean saveBitmapToFile(Bitmap bitmap, String name) {
 		try {
-			BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(file));
+			FileOutputStream fos = mContext.openFileOutput(name, Context.MODE_PRIVATE);
+			BufferedOutputStream bos = new BufferedOutputStream(fos);
 			bitmap.compress(Bitmap.CompressFormat.PNG, 90, bos);
 			bos.close();
 			return true;

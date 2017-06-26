@@ -21,7 +21,7 @@
 		app:layout_constraintTop_toTopOf="parent"
 		app:layout_constraintVertical_bias="0.0">
 
-		<net.protyposis.android.spectaculum.CameraView
+		<filter_camera.zyxw.com.filtercamera.view.ForceScaleCameraView
 			android:id="@+id/camera_spectaculum_view"
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
@@ -45,8 +45,7 @@
 			android:layout_alignParentTop="true"
 			android:adjustViewBounds="false"
 			android:contentDescription="@string/content_description_photo_frame"
-			android:cropToPadding="false"
-			android:scaleType="centerInside"/>
+			android:cropToPadding="false"/>
 
 		<Button
 			android:id="@+id/camera_setting_button"

@@ -12,9 +12,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.util.Log;
 import android.view.View;
-import android.view.ViewGroup;
 
-import net.protyposis.android.spectaculum.CameraView;
 import net.protyposis.android.spectaculum.PipelineResolution;
 import net.protyposis.android.spectaculum.SpectaculumView;
 import net.protyposis.android.spectaculum.effects.NoEffect;
@@ -27,6 +25,7 @@ import filter_camera.zyxw.com.filtercamera.application.ApplicationProcess;
 import filter_camera.zyxw.com.filtercamera.preview.PreviewActivity;
 import filter_camera.zyxw.com.filtercamera.settings.SettingActivity;
 import filter_camera.zyxw.com.filtercamera.settings.Settings;
+import filter_camera.zyxw.com.filtercamera.view.ForceScaleCameraView;
 import filter_camera.zyxw.com.filtercamera.view.PhotoFrameView;
 
 public class SpectaculumActivity extends Activity {
@@ -35,7 +34,7 @@ public class SpectaculumActivity extends Activity {
 	private static final int EFFECT_INDEX_CUSTOM_FILTER_EFFECT = 1;
 
 	@BindView(R.id.camera_spectaculum_view)
-	CameraView cameraView;
+	ForceScaleCameraView cameraView;
 	@BindView(R.id.camera_background_image_view)
 	PhotoFrameView photoFrameView;
 
@@ -44,8 +43,11 @@ public class SpectaculumActivity extends Activity {
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
+//		setContentView(R.layout.activity_spectaculum);
 		setContentView(R.layout.activity_spectaculum);
 		ButterKnife.bind(this);
+
+		settings = Settings.sharedSettings(this);
 
 		cameraView.setPipelineResolution(PipelineResolution.VIEW);
 		cameraView.setTouchEnabled(true);
@@ -67,8 +69,6 @@ public class SpectaculumActivity extends Activity {
 			}
 		});
 
-		settings = Settings.sharedSettings(this);
-
 		// add filter effects
 		CustomFilterEffect customFilterEffect = new CustomFilterEffect(settings);
 		cameraView.addEffect(new NoEffect(), customFilterEffect);
@@ -77,8 +77,7 @@ public class SpectaculumActivity extends Activity {
 		cameraView.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
 			@Override
 			public void onLayoutChange(View v, int left, int top, int right, int bottom, int oldLeft, int oldTop, int oldRight, int oldBottom) {
-				ViewGroup.LayoutParams p = v.getLayoutParams();
-				photoFrameView.setLayoutParams(p);
+				photoFrameView.setLayoutParams(v.getLayoutParams());
 			}
 		});
 	}

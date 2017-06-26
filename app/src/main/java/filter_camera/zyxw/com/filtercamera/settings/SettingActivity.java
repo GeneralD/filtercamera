@@ -10,7 +10,6 @@ import android.os.Bundle;
 import android.support.annotation.Nullable;
 import android.support.v7.app.AppCompatActivity;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.CheckBox;
 import android.widget.SeekBar;
 import android.widget.TextView;
@@ -127,14 +126,14 @@ public class SettingActivity extends AppCompatActivity {
 				if (isExist) Sneaker.with(SettingActivity.this)
 						.setTitle(getString(R.string.title_test_http))
 						.setMessage(getString(R.string.message_test_http_success))
-						.setHeight(ViewGroup.LayoutParams.WRAP_CONTENT)
+						.setHeight(130) // ViewGroup.LayoutParams.WRAP_CONTENT works as ViewGroup.LayoutParams.MATCH_PARENT
 						.setDuration(4000)
 						.autoHide(true)
 						.sneakSuccess();
 				else Sneaker.with(SettingActivity.this)
 						.setTitle(getString(R.string.title_test_http))
 						.setMessage(getString(R.string.message_test_http_failure))
-						.setHeight(ViewGroup.LayoutParams.WRAP_CONTENT)
+						.setHeight(130)
 						.setDuration(4000)
 						.autoHide(true)
 						.sneakError();

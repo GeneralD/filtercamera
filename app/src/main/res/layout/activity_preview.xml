@@ -11,8 +11,8 @@
 	android:layout_height="match_parent">
 
 	<RelativeLayout
-		android:layout_width="0dp"
-		android:layout_height="0dp"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
 		android:background="@android:color/black"
 		app:layout_constraintBottom_toBottomOf="parent"
 		app:layout_constraintHorizontal_bias="0.0"
@@ -45,8 +45,7 @@
 			android:layout_alignParentTop="true"
 			android:adjustViewBounds="false"
 			android:contentDescription="@string/content_description_photo_frame"
-			android:cropToPadding="false"
-			android:scaleType="centerInside"/>
+			android:cropToPadding="false"/>
 
 		<TextView
 			android:id="@+id/textView"

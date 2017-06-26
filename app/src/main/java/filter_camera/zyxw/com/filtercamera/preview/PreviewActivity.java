@@ -12,7 +12,6 @@ import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.support.annotation.Nullable;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Toast;
 
 import com.androidnetworking.AndroidNetworking;
@@ -66,8 +65,7 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 		resultImageView.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
 			@Override
 			public void onLayoutChange(View v, int left, int top, int right, int bottom, int oldLeft, int oldTop, int oldRight, int oldBottom) {
-				ViewGroup.LayoutParams p = v.getLayoutParams();
-				photoFrameView.setLayoutParams(p);
+				photoFrameView.setLayoutParams(v.getLayoutParams());
 			}
 		});
 
