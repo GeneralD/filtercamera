@@ -6,6 +6,14 @@
 package filter_camera.zyxw.com.filtercamera.view;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.support.annotation.ColorInt;
+import android.support.annotation.Nullable;
 import android.util.AttributeSet;
 import android.util.Log;
 
@@ -22,6 +30,11 @@ import filter_camera.zyxw.com.filtercamera.application.Generation;
  */
 
 public class PhotoFrameView extends android.support.v7.widget.AppCompatImageView {
+
+	private Rect rect = new Rect();
+	private Paint paint = new Paint();
+	private float imageAspect = 1;
+
 	public PhotoFrameView(Context context) {
 		super(context);
 		init();
@@ -39,11 +52,22 @@ public class PhotoFrameView extends android.support.v7.widget.AppCompatImageView
 
 	private void init() {
 		setScaleType(ScaleType.FIT_CENTER);
+		paint.setColor(Color.BLACK);
+
 		if (isInEditMode()) {
 			setRandomImage();
 		} else {
 			updateImage();
 		}
+	}
+
+	@Override
+	public void setImageDrawable(@Nullable Drawable drawable) {
+		BitmapDrawable bd = (BitmapDrawable) drawable;
+		if (bd != null) {
+			imageAspect = (float) bd.getBitmap().getWidth() / (float) bd.getBitmap().getHeight();
+		}
+		super.setImageDrawable(drawable);
 	}
 
 	public void updateImage() {
@@ -92,6 +116,34 @@ public class PhotoFrameView extends android.support.v7.widget.AppCompatImageView
 				setVisibility(INVISIBLE);
 				break;
 		}
+	}
+
+	@Override
+	protected void onDraw(Canvas canvas) {
+		if (getWidth() / imageAspect < getHeight()) {
+			int offset = (getHeight() - (int) (getWidth() / imageAspect)) / 2;
+			rect.set(0, 0, getWidth(), offset);
+			canvas.drawRect(rect, paint);
+			rect.set(0, getHeight() - offset, getWidth(), getHeight());
+			canvas.drawRect(rect, paint);
+		} else {
+			int offset = (getWidth() - (int) (getHeight() * imageAspect)) / 2;
+			rect.set(0, 0, offset, getHeight());
+			canvas.drawRect(rect, paint);
+			rect.set(getWidth() - offset, 0, getWidth(), getHeight());
+			canvas.drawRect(rect, paint);
+		}
+
+		super.onDraw(canvas);
+	}
+
+	public void setMaskingColor(@ColorInt int color) {
+		paint.setColor(color);
+	}
+
+	@ColorInt
+	public int getMaskingColor() {
+		return paint.getColor();
 	}
 
 }

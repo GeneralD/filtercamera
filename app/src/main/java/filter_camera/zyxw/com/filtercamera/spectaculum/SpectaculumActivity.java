@@ -43,7 +43,6 @@ public class SpectaculumActivity extends Activity {
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
-//		setContentView(R.layout.activity_spectaculum);
 		setContentView(R.layout.activity_spectaculum);
 		ButterKnife.bind(this);
 
