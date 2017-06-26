@@ -5,26 +5,27 @@
 
 package filter_camera.zyxw.com.filtercamera.settings;
 
+import android.os.AsyncTask;
 import android.os.Bundle;
-import android.os.Handler;
 import android.support.annotation.Nullable;
 import android.support.v7.app.AppCompatActivity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.CheckBox;
 import android.widget.SeekBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
-import com.androidnetworking.AndroidNetworking;
-import com.androidnetworking.error.ANError;
-import com.androidnetworking.interfaces.OkHttpResponseListener;
+import com.irozon.sneaker.Sneaker;
+
+import java.io.IOException;
+import java.net.HttpURLConnection;
+import java.net.URL;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
 import butterknife.OnClick;
 import filter_camera.zyxw.com.filtercamera.R;
 import filter_camera.zyxw.com.filtercamera.view.Ipv4AddressEditText;
-import okhttp3.Response;
 
 /**
  * @author yumenosuke-k
@@ -33,7 +34,7 @@ import okhttp3.Response;
 public class SettingActivity extends AppCompatActivity {
 	@BindView(R.id.settings_ip_edit_text)
 	Ipv4AddressEditText ipAddressEditText;
-//	@BindView(R.id.settings_focus_checkbox)
+	//	@BindView(R.id.settings_focus_checkbox)
 //	CheckBox focusCheckbox;
 //	@BindView(R.id.settings_focus_seekber)
 //	SeekBar focusSeekbar;
@@ -99,28 +100,45 @@ public class SettingActivity extends AppCompatActivity {
 
 	@OnClick(R.id.settings_check_button)
 	public void checkIP(View view) {
-		final Handler handler = new Handler();
 		String url = String.format("http://%s/add_photo.php", ipAddressEditText.getText());
-		AndroidNetworking.get(url).build().getAsOkHttpResponse(new OkHttpResponseListener() {
+
+		new AsyncTask<String, Object, Integer>() {
+
 			@Override
-			public void onResponse(final Response response) {
-				handler.post(new Runnable() {
-					@Override
-					public void run() {
-						if (response.isSuccessful()) {
-							Toast.makeText(getApplicationContext(), "Connection to the address has NO problem.", Toast.LENGTH_SHORT).show();
-						} else {
-							Toast.makeText(getApplicationContext(), "Connection to the address has a problem.", Toast.LENGTH_SHORT).show();
-						}
-					}
-				});
+			protected Integer doInBackground(String... params) {
+				String urlStr = params[0];
+				int status = 0;
+				try {
+					URL url = new URL(urlStr);
+					HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+					conn.setRequestMethod("HEAD");
+					conn.connect();
+					status = conn.getResponseCode();
+					conn.disconnect();
+				} catch (IOException e) {
+					e.printStackTrace();
+				}
+				return status;
 			}
 
 			@Override
-			public void onError(ANError anError) {
-				Toast.makeText(getApplicationContext(), "Connection to the address has a problem.", Toast.LENGTH_SHORT).show();
+			protected void onPostExecute(Integer httpURLConnection) {
+				boolean isExist = httpURLConnection == HttpURLConnection.HTTP_OK;
+				if (isExist) Sneaker.with(SettingActivity.this)
+						.setTitle(getString(R.string.title_test_http))
+						.setMessage(getString(R.string.message_test_http_success))
+						.setHeight(ViewGroup.LayoutParams.WRAP_CONTENT)
+						.setDuration(4000)
+						.autoHide(true)
+						.sneakSuccess();
+				else Sneaker.with(SettingActivity.this)
+						.setTitle(getString(R.string.title_test_http))
+						.setMessage(getString(R.string.message_test_http_failure))
+						.setHeight(ViewGroup.LayoutParams.WRAP_CONTENT)
+						.setDuration(4000)
+						.autoHide(true)
+						.sneakError();
 			}
-		});
+		}.execute(url);
 	}
-
 }

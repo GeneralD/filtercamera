@@ -21,7 +21,7 @@
 	<string name="camera_error">この端末はCamera2 APIをサポートしていません。</string>
 	<string name="send_to_server_label">送信</string>
 	<string name="preview_label">確認</string>
-	<string name="message_tell_gender">まずあなたの性別などを教えてください。</string>
+	<string name="message_tell_gender">最初にあなたの性別などを教えてください。</string>
 	<string name="next_shot_button_label">次の撮影！</string>
 	<string name="take_the_next_shot_label">ボタンを押して次の撮影へ</string>
 	<string name="girl_label">女子</string>
@@ -29,4 +29,7 @@
 	<string name="child_label">子供</string>
 	<string name="adult_label">大人</string>
 	<string name="content_description_retry_button">もう一度</string>
+	<string name="title_test_http">HTTP接続テスト</string>
+	<string name="message_test_http_failure">入力されたアドレスへの接続に失敗しました。</string>
+	<string name="message_test_http_success">入力されたアドレスへの接続に成功しました。</string>
 </resources>

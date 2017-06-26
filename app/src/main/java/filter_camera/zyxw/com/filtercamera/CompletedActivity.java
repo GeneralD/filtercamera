@@ -5,8 +5,12 @@
 
 package filter_camera.zyxw.com.filtercamera;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
+import android.support.annotation.NonNull;
 import android.support.v7.app.AppCompatActivity;
 import android.view.View;
 import android.view.animation.AlphaAnimation;
@@ -26,6 +30,8 @@ import filter_camera.zyxw.com.filtercamera.settings.SettingActivity;
 import filter_camera.zyxw.com.filtercamera.spectaculum.SpectaculumActivity;
 
 public class CompletedActivity extends AppCompatActivity {
+
+	private static final int PERMISSIONS_REQUEST_CAMERA = 0;
 
 	@BindView(R.id.completed_ok_label)
 	TextView completedOkLabel;
@@ -58,6 +64,25 @@ public class CompletedActivity extends AppCompatActivity {
 		completedNextShotLabel.startAnimation(anim);
 
 		applicationProcess = ApplicationProcess.sharedProcess();
+
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+			if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED)
+				requestPermissions(new String[]{Manifest.permission.CAMERA}, PERMISSIONS_REQUEST_CAMERA);
+		}
+	}
+
+	@Override
+	public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+		super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+		switch (requestCode) {
+			case PERMISSIONS_REQUEST_CAMERA:
+				if (grantResults[0] != PackageManager.PERMISSION_GRANTED) {
+					if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+						requestPermissions(new String[]{Manifest.permission.CAMERA}, PERMISSIONS_REQUEST_CAMERA);
+					}
+				}
+				break;
+		}
 	}
 
 	@Override

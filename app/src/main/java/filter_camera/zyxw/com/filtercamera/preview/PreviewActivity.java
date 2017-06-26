@@ -10,7 +10,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
-import android.os.Handler;
 import android.support.annotation.Nullable;
 import android.view.View;
 import android.view.ViewGroup;
@@ -53,7 +52,6 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 
 	private Settings settings;
 	private ApplicationProcess appProcess;
-	private Handler handler;
 	private KProgressHUD hud;
 
 	@Override
@@ -64,7 +62,6 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 
 		settings = Settings.sharedSettings(this);
 		appProcess = ApplicationProcess.sharedProcess();
-		handler = new Handler();
 
 		resultImageView.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
 			@Override
@@ -142,7 +139,7 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 			@Override
 			public void onResponse(Response okHttpResponse, String response) {
 				hud.dismiss();
-				handler.post(new Runnable() {
+				runOnUiThread(new Runnable() {
 					@Override
 					public void run() {
 						Intent intent = new Intent(context, CompletedActivity.class).setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP).putExtra("is ok", true);

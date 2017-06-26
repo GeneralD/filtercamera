@@ -33,6 +33,9 @@
 	<string name="girl_label">Girl</string>
 	<string name="child_label">Child</string>
 	<string name="adult_label">Adult</string>
-	<string name="content_description_horizontal_bar">Horizontal Bar</string>
-	<string name="content_description_camera_view">Camera View</string>
+	<string name="content_description_horizontal_bar" translatable="false">Horizontal Bar</string>
+	<string name="content_description_camera_view" translatable="false">Camera View</string>
+	<string name="title_test_http">HTTP Connection Test</string>
+	<string name="message_test_http_success">Connection to the address has NO problem.</string>
+	<string name="message_test_http_failure">Connection to the address has a problem.</string>
 </resources>

@@ -28,10 +28,6 @@ dependencies {
 		exclude group: 'com.android.support', module: 'support-annotations'
 	})
 
-//	compile 'com.github.trippedout:ShaderCamera:-SNAPSHOT', {
-//		exclude group: 'com.android.support', module: 'appcompat'
-//		exclude group: 'com.jakewharton', module: 'butterknife'
-//	}
 	compile 'com.android.support:support-v4:25.3.1'
 	compile 'com.android.support:support-v13:25.3.1'
 	compile 'com.android.support:appcompat-v7:25.3.1'
@@ -45,5 +41,6 @@ dependencies {
 	compile 'com.amitshekhar.android:android-networking:0.2.0'
 	compile 'com.kaopiz:kprogresshud:1.0.5'
 	compile 'com.github.devnied:AndroidBitmapTransform:v1.0.0'
+	compile 'com.irozon.sneaker:sneaker:1.0.1'
 	annotationProcessor 'com.jakewharton:butterknife-compiler:8.6.0'
 }
