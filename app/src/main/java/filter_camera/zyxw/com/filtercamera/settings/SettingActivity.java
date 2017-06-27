@@ -99,7 +99,7 @@ public class SettingActivity extends AppCompatActivity {
 
 	@OnClick(R.id.settings_check_button)
 	public void checkIP(View view) {
-		String url = String.format("http://%s/add_photo.php", ipAddressEditText.getText());
+		String url = String.format(getString(R.string.url_upload_destination), ipAddressEditText.getText());
 
 		new AsyncTask<String, Object, Integer>() {
 
@@ -110,6 +110,7 @@ public class SettingActivity extends AppCompatActivity {
 				try {
 					URL url = new URL(urlStr);
 					HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+					conn.setConnectTimeout(1000);
 					conn.setRequestMethod("HEAD");
 					conn.connect();
 					status = conn.getResponseCode();
@@ -127,14 +128,14 @@ public class SettingActivity extends AppCompatActivity {
 						.setTitle(getString(R.string.title_test_http))
 						.setMessage(getString(R.string.message_test_http_success))
 						.setHeight(130) // ViewGroup.LayoutParams.WRAP_CONTENT works as ViewGroup.LayoutParams.MATCH_PARENT
-						.setDuration(4000)
+						.setDuration(5000)
 						.autoHide(true)
 						.sneakSuccess();
 				else Sneaker.with(SettingActivity.this)
 						.setTitle(getString(R.string.title_test_http))
 						.setMessage(getString(R.string.message_test_http_failure))
 						.setHeight(130)
-						.setDuration(4000)
+						.setDuration(5000)
 						.autoHide(true)
 						.sneakError();
 			}

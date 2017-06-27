@@ -18,11 +18,13 @@ import com.androidnetworking.AndroidNetworking;
 import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.OkHttpResponseAndStringRequestListener;
 import com.androidnetworking.interfaces.UploadProgressListener;
+import com.irozon.sneaker.Sneaker;
 import com.kaopiz.kprogresshud.KProgressHUD;
 
 import net.protyposis.android.spectaculum.PipelineResolution;
 
 import java.io.File;
+import java.util.concurrent.TimeUnit;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -35,6 +37,7 @@ import filter_camera.zyxw.com.filtercamera.application.Generation;
 import filter_camera.zyxw.com.filtercamera.settings.Settings;
 import filter_camera.zyxw.com.filtercamera.view.OverPanImageView;
 import filter_camera.zyxw.com.filtercamera.view.PhotoFrameView;
+import okhttp3.OkHttpClient;
 import okhttp3.Response;
 
 /**
@@ -119,12 +122,17 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 	@Override
 	public void onCompleted(final File path, boolean success) {
 		final Context context = this;
-		final String url = String.format("http://%s/add_photo.php", settings.ip);
+		final String url = String.format(getString(R.string.url_upload_destination), settings.ip);
 
+		OkHttpClient okHttpClient = new OkHttpClient().newBuilder()
+				.connectTimeout(3, TimeUnit.SECONDS)
+				.writeTimeout(20, TimeUnit.SECONDS)
+				.build();
 		AndroidNetworking.upload(url)
 				.addMultipartFile("theFile", path)
 				.addMultipartParameter(appProcess.getGender().postKey(), appProcess.getGender().postValue().toString())
 				.addMultipartParameter(appProcess.getGeneration().postKey(), appProcess.getGeneration().postValue().toString())
+				.setOkHttpClient(okHttpClient)
 				.build()
 				.setUploadProgressListener(new UploadProgressListener() {
 					@Override
@@ -149,9 +157,16 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 
 			@Override
 			public void onError(ANError anError) {
+//				Toast.makeText(context, anError.getMessage(), Toast.LENGTH_LONG).show();
+				Sneaker.with(PreviewActivity.this)
+						.setTitle(getString(R.string.message_upload_failed))
+						.setMessage(anError.getMessage())
+						.setHeight(130) // ViewGroup.LayoutParams.WRAP_CONTENT works as ViewGroup.LayoutParams.MATCH_PARENT
+						.setDuration(5000)
+						.autoHide(true)
+						.sneakError();
 				anError.printStackTrace();
 				hud.dismiss();
-				Toast.makeText(context, anError.getMessage(), Toast.LENGTH_LONG).show();
 			}
 		});
 
