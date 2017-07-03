@@ -41,4 +41,6 @@
 	<string name="message_upload_failed">Failed to Upload</string>
 	<string name="url_upload_destination" translatable="false">http://%s/photo_app/add_photo.php</string>
 	<string name="message_server_responded">Server responded: %s</string>
+	<string name="camera_group1_label">Group1</string>
+	<string name="camera_group2_label">Group2</string>
 </resources>

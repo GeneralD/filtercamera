@@ -26,6 +26,7 @@ import butterknife.OnClick;
 import filter_camera.zyxw.com.filtercamera.application.ApplicationProcess;
 import filter_camera.zyxw.com.filtercamera.application.Gender;
 import filter_camera.zyxw.com.filtercamera.application.Generation;
+import filter_camera.zyxw.com.filtercamera.application.Group;
 import filter_camera.zyxw.com.filtercamera.settings.SettingActivity;
 import filter_camera.zyxw.com.filtercamera.spectaculum.SpectaculumActivity;
 
@@ -45,6 +46,10 @@ public class CompletedActivity extends AppCompatActivity {
 	RadioButton completeAdultRadioButton;
 	@BindView(R.id.complete_child_radio_button)
 	RadioButton completeChildRadioButton;
+	@BindView(R.id.complete_group1_radio_button)
+	RadioButton completeGroup1RadioButton;
+	@BindView(R.id.complete_group2_radio_button)
+	RadioButton completeGroup2RadioButton;
 
 	private ApplicationProcess applicationProcess;
 
@@ -92,6 +97,7 @@ public class CompletedActivity extends AppCompatActivity {
 		// avoid enum 'None'
 		if (applicationProcess.getGender() == Gender.None) applicationProcess.setGender(Gender.Man);
 		if (applicationProcess.getGeneration() == Generation.None) applicationProcess.setGeneration(Generation.Adult);
+		if (applicationProcess.getGroup() == Group.None) applicationProcess.setGroup(Group.Group1);
 
 		// apply app-shared data to UI
 		switch (applicationProcess.getGender()) {
@@ -108,6 +114,14 @@ public class CompletedActivity extends AppCompatActivity {
 				break;
 			case Child:
 				completeChildRadioButton.setChecked(true);
+				break;
+		}
+		switch ((applicationProcess.getGroup())) {
+			case Group1:
+				completeGroup1RadioButton.setChecked(true);
+				break;
+			case Group2:
+				completeGroup2RadioButton.setChecked(true);
 				break;
 		}
 	}
@@ -154,5 +168,17 @@ public class CompletedActivity extends AppCompatActivity {
 	public void onChildSelected(CompoundButton button, boolean checked) {
 		if (!checked) return;
 		applicationProcess.setGeneration(Generation.Child);
+	}
+
+	@OnCheckedChanged(R.id.complete_group1_radio_button)
+	public void onGroup1Selected(CompoundButton button, boolean checked) {
+		if (!checked) return;
+		applicationProcess.setGroup(Group.Group1);
+	}
+
+	@OnCheckedChanged(R.id.complete_group2_radio_button)
+	public void onGroup2Selected(CompoundButton button, boolean checked) {
+		if (!checked) return;
+		applicationProcess.setGroup(Group.Group2);
 	}
 }

@@ -34,4 +34,6 @@
 	<string name="message_test_http_success">入力されたアドレスへの接続に成功しました。</string>
 	<string name="message_upload_failed">アップロードに失敗</string>
 	<string name="message_server_responded">サーバーからのレスポンス: %s</string>
+	<string name="camera_group1_label">グループ1</string>
+	<string name="camera_group2_label">グループ2</string>
 </resources>
