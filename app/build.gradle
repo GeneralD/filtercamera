@@ -16,6 +16,14 @@ android {
 			proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
 		}
 	}
+	productFlavors {
+		origin {
+
+		}
+		okasan {
+			applicationId "filter_camera.zyxw.com.filtercamera.okasan"
+		}
+	}
 }
 
 repositories {

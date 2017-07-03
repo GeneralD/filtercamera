@@ -17,6 +17,7 @@ import android.view.animation.AlphaAnimation;
 import android.view.animation.Animation;
 import android.widget.CompoundButton;
 import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.TextView;
 
 import butterknife.BindView;
@@ -38,14 +39,23 @@ public class CompletedActivity extends AppCompatActivity {
 	TextView completedOkLabel;
 	@BindView(R.id.completed_next_shot_label)
 	TextView completedNextShotLabel;
+
+	@BindView(R.id.complete_gender_radio_group)
+	RadioGroup completeGenderRadioGroup;
 	@BindView(R.id.complete_male_radio_button)
 	RadioButton completeMaleRadioButton;
 	@BindView(R.id.complete_female_radio_button)
 	RadioButton completeFemaleRadioButton;
+
+	@BindView(R.id.complete_generation_radio_group)
+	RadioGroup completeGenerationRadioGroup;
 	@BindView(R.id.complete_adult_radio_button)
 	RadioButton completeAdultRadioButton;
 	@BindView(R.id.complete_child_radio_button)
 	RadioButton completeChildRadioButton;
+
+	@BindView(R.id.complete_group_radio_group)
+	RadioGroup completeGroupRadioGroup;
 	@BindView(R.id.complete_group1_radio_button)
 	RadioButton completeGroup1RadioButton;
 	@BindView(R.id.complete_group2_radio_button)
@@ -73,6 +83,12 @@ public class CompletedActivity extends AppCompatActivity {
 		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
 			if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED)
 				requestPermissions(new String[]{Manifest.permission.CAMERA}, PERMISSIONS_REQUEST_CAMERA);
+		}
+
+		if (BuildConfig.FLAVOR.equals("okasan")) {
+//			completeGroupRadioGroup.setVisibility(View.GONE);
+			completeGenderRadioGroup.setVisibility(View.GONE);
+			completeGenerationRadioGroup.setVisibility(View.GONE);
 		}
 	}
 
