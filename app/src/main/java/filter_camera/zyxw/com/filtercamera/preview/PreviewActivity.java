@@ -22,6 +22,7 @@ import com.irozon.sneaker.Sneaker;
 import com.kaopiz.kprogresshud.KProgressHUD;
 
 import net.protyposis.android.spectaculum.PipelineResolution;
+import net.protyposis.android.spectaculum.effects.NoEffect;
 
 import java.io.File;
 import java.util.concurrent.TimeUnit;
@@ -35,6 +36,7 @@ import filter_camera.zyxw.com.filtercamera.application.ApplicationProcess;
 import filter_camera.zyxw.com.filtercamera.application.Gender;
 import filter_camera.zyxw.com.filtercamera.application.Generation;
 import filter_camera.zyxw.com.filtercamera.settings.Settings;
+import filter_camera.zyxw.com.filtercamera.spectaculum.CustomFilterEffect;
 import filter_camera.zyxw.com.filtercamera.view.OverPanImageView;
 import filter_camera.zyxw.com.filtercamera.view.PhotoFrameView;
 import okhttp3.OkHttpClient;
@@ -46,6 +48,9 @@ import okhttp3.Response;
  */
 
 public class PreviewActivity extends Activity implements OnCapturedFrameSavedCallback.OnSavingImageCompletedListener {
+
+	private static final int EFFECT_INDEX_NO_EFFECT = 0;
+	private static final int EFFECT_INDEX_CUSTOM_FILTER_EFFECT = 1;
 
 	@BindView(R.id.preview_result_image_view)
 	OverPanImageView resultImageView;
@@ -76,6 +81,11 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 		resultImageView.setOnFrameCapturedCallback(new OnCapturedFrameProcessedCallback(this, "temp2", this));
 		resultImageView.setOverPanFactor(1.2f);
 		resultImageView.setMinZoomLevel(.8f);
+
+		// add filter effects
+		CustomFilterEffect customFilterEffect = new CustomFilterEffect(settings);
+		resultImageView.addEffect(new NoEffect(), customFilterEffect);
+		resultImageView.selectEffect(EFFECT_INDEX_CUSTOM_FILTER_EFFECT);
 	}
 
 	@Override
@@ -94,6 +104,10 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 		Bitmap bitmap = applicationProcess.getPhoto();
 		assert bitmap != null;
 		resultImageView.setImageBitmap(bitmap);
+
+		// update parameters
+		resultImageView.selectEffect(EFFECT_INDEX_NO_EFFECT);
+		resultImageView.selectEffect(EFFECT_INDEX_CUSTOM_FILTER_EFFECT);
 	}
 
 	@OnClick(R.id.preview_retry_button)
@@ -145,14 +159,25 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 			@Override
 			public void onResponse(Response okHttpResponse, String response) {
 				hud.dismiss();
-				runOnUiThread(new Runnable() {
-					@Override
-					public void run() {
-						Intent intent = new Intent(context, CompletedActivity.class).setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP).putExtra("is ok", true);
-						startActivity(intent);
-						appProcess.releasePhoto();
-					}
-				});
+				String s = response.replaceAll("(\r|\n)", "");
+				if ("1".equals(s)) {
+					runOnUiThread(new Runnable() {
+						@Override
+						public void run() {
+							Intent intent = new Intent(context, CompletedActivity.class).setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP).putExtra("is ok", true);
+							startActivity(intent);
+							appProcess.releasePhoto();
+						}
+					});
+				} else {
+					Sneaker.with(PreviewActivity.this)
+							.setTitle(getString(R.string.message_upload_failed))
+							.setMessage(String.format(getString(R.string.message_server_responded), s))
+							.setHeight(130) // ViewGroup.LayoutParams.WRAP_CONTENT works as ViewGroup.LayoutParams.MATCH_PARENT
+							.setDuration(5000)
+							.autoHide(true)
+							.sneakError();
+				}
 			}
 
 			@Override

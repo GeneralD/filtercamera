@@ -42,5 +42,6 @@ dependencies {
 	compile 'com.kaopiz:kprogresshud:1.0.5'
 	compile 'com.github.devnied:AndroidBitmapTransform:v1.0.0'
 	compile 'com.irozon.sneaker:sneaker:1.0.1'
+	compile 'com.annimon:stream:1.1.8'
 	annotationProcessor 'com.jakewharton:butterknife-compiler:8.6.0'
 }

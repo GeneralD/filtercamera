@@ -16,7 +16,7 @@ public class Settings extends FileSerializableBase {
 	private static Settings INSTANCE;
 
 	public String ip = "192.268.10.1";
-//	public int focus;
+	//	public int focus;
 //	public boolean autoFocus = false;
 	@IntRange(from = 0, to = 100)
 	public int expose = 50;
@@ -31,7 +31,9 @@ public class Settings extends FileSerializableBase {
 	public int alpha = 255;
 	public boolean autoColor = false;
 
+	// camera zoom state
 	public float zoomLevel = 1;
+	public boolean autoRestoreZoom = false;
 
 	public static Settings sharedSettings(Context context) {
 		if (INSTANCE == null) INSTANCE = (Settings) newInstance(context, Settings.class, "settings.dat");

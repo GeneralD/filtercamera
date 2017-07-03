@@ -39,5 +39,6 @@
 	<string name="message_test_http_success">Connection to the address has NO problem.</string>
 	<string name="message_test_http_failure">Connection to the address has a problem.</string>
 	<string name="message_upload_failed">Failed to Upload</string>
-	<string name="url_upload_destination">http://%s/photo_app/add_photo.php</string>
+	<string name="url_upload_destination" translatable="false">http://%s/photo_app/add_photo.php</string>
+	<string name="message_server_responded">Server responded: %s</string>
 </resources>

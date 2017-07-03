@@ -33,4 +33,5 @@
 	<string name="message_test_http_failure">入力されたアドレスへの接続に失敗しました。</string>
 	<string name="message_test_http_success">入力されたアドレスへの接続に成功しました。</string>
 	<string name="message_upload_failed">アップロードに失敗</string>
+	<string name="message_server_responded">サーバーからのレスポンス: %s</string>
 </resources>
