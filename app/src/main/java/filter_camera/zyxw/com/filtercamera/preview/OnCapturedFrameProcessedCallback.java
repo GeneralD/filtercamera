@@ -7,7 +7,6 @@ package filter_camera.zyxw.com.filtercamera.preview;
 
 import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.PorterDuff;
 import android.graphics.Rect;
@@ -24,6 +23,9 @@ import filter_camera.zyxw.com.filtercamera.application.ApplicationProcess;
  */
 
 class OnCapturedFrameProcessedCallback extends OnCapturedFrameSavedCallback {
+	private static final int SQUARE_WIDTH = 900;
+	private static final float CROP_FACTOR = 2f / 3f;
+
 	public OnCapturedFrameProcessedCallback(Context context, String fileNamePrefix) {
 		super(context, fileNamePrefix);
 	}
@@ -34,11 +36,23 @@ class OnCapturedFrameProcessedCallback extends OnCapturedFrameSavedCallback {
 
 	@Override
 	public void onFrameCaptured(Bitmap bitmap) {
-		trim(bitmap);
-		super.onFrameCaptured(bitmap);
+		mask(bitmap);
+		Bitmap cropped = cropSquare(bitmap, SQUARE_WIDTH, CROP_FACTOR);
+		bitmap.recycle();
+		super.onFrameCaptured(cropped);
 	}
 
-	private void trim(Bitmap bitmap) {
+	private Bitmap cropSquare(Bitmap bitmap, int width, float cropFactor) {
+		int w = bitmap.getWidth() > bitmap.getHeight() ? (int) ((float) bitmap.getHeight() * cropFactor) : (int) ((float) bitmap.getWidth() * cropFactor);
+		int x = (bitmap.getWidth() - w) / 2;
+		int y = (bitmap.getHeight() - w) / 2;
+		Bitmap centerCropped = Bitmap.createBitmap(bitmap, x, y, w, w);
+		Bitmap scaled = Bitmap.createScaledBitmap(centerCropped, width, width, true);
+		centerCropped.recycle();
+		return scaled;
+	}
+
+	private void mask(Bitmap bitmap) {
 		Bitmap mask = getFillMaskBitmap(bitmap);
 		BitmapTransform.createBitmap(bitmap, mask, PorterDuff.Mode.DST_IN, false, false);
 		assert mask != null;
@@ -108,6 +122,7 @@ class OnCapturedFrameProcessedCallback extends OnCapturedFrameSavedCallback {
 				}
 				break;
 		}
-		return BitmapFactory.decodeResource(mContext.getResources(), id);
+//		return BitmapFactory.decodeResource(mContext.getResources(), id);
+		return BitmapTransform.getBitmapResources(mContext, id);
 	}
 }
