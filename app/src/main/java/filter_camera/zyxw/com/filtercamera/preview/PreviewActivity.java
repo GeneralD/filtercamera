@@ -52,6 +52,9 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 	private static final int EFFECT_INDEX_NO_EFFECT = 0;
 	private static final int EFFECT_INDEX_CUSTOM_FILTER_EFFECT = 1;
 
+	private static final long UPLOAD_CONNECTION_TIMEOUT_SECONDS = 5;
+	private static final long UPLOAD_WRITING_TIMEOUT_SECONDS = 20;
+
 	@BindView(R.id.preview_result_image_view)
 	OverPanImageView resultImageView;
 	@BindView(R.id.preview_background_image_view)
@@ -139,8 +142,8 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 		final String url = String.format(getString(R.string.url_upload_destination), settings.ip);
 
 		OkHttpClient okHttpClient = new OkHttpClient().newBuilder()
-				.connectTimeout(3, TimeUnit.SECONDS)
-				.writeTimeout(20, TimeUnit.SECONDS)
+				.connectTimeout(UPLOAD_CONNECTION_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+				.writeTimeout(UPLOAD_WRITING_TIMEOUT_SECONDS, TimeUnit.SECONDS)
 				.build();
 		AndroidNetworking.upload(url)
 				.addMultipartFile("theFile", path)

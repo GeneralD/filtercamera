@@ -6,3 +6,6 @@ Camera2 api makes advanced focussing to be available.
 
 ## GLSL shader
 To effect to the photo and realtime preview, it uses GLSL shader.
+
+## KeyStore
+password: ***REMOVED***
