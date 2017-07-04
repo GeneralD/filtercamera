@@ -12,6 +12,8 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.view.View;
 
+import com.kaopiz.kprogresshud.KProgressHUD;
+
 import net.protyposis.android.spectaculum.PipelineResolution;
 import net.protyposis.android.spectaculum.SpectaculumView;
 import net.protyposis.android.spectaculum.effects.NoEffect;
@@ -38,6 +40,7 @@ public class SpectaculumActivity extends Activity {
 	PhotoFrameView photoFrameView;
 
 	private Settings settings;
+	private KProgressHUD hud;
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
@@ -60,6 +63,7 @@ public class SpectaculumActivity extends Activity {
 				handler.post(new Runnable() {
 					@Override
 					public void run() {
+						if (hud != null) hud.dismiss();
 						Intent intent = new Intent(SpectaculumActivity.this, PreviewActivity.class);
 						startActivity(intent);
 					}
@@ -104,6 +108,12 @@ public class SpectaculumActivity extends Activity {
 
 	@OnClick(R.id.camera_capture_button)
 	public void onCameraCaptureButtonClicked() {
+		hud = KProgressHUD.create(this)
+				.setStyle(KProgressHUD.Style.SPIN_INDETERMINATE)
+				.setLabel("Please Wait")
+				.setDetailsLabel("Processing")
+				.setCancellable(false)
+				.show();
 		cameraView.captureFrame();
 	}
 }

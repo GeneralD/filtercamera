@@ -30,6 +30,8 @@ public class Settings extends FileSerializableBase {
 	@IntRange(from = 0, to = 255)
 	public int alpha = 255;
 	public boolean autoColor = false;
+	@IntRange(from = 100, to = 1000)
+	public int imageWidth = 900;
 
 	// camera zoom state
 	public float zoomLevel = 1;

@@ -16,6 +16,7 @@ import com.github.devnied.bitmapTransform.BitmapTransform;
 
 import filter_camera.zyxw.com.filtercamera.R;
 import filter_camera.zyxw.com.filtercamera.application.ApplicationProcess;
+import filter_camera.zyxw.com.filtercamera.settings.Settings;
 
 /**
  * @author yumenosuke-k
@@ -23,21 +24,24 @@ import filter_camera.zyxw.com.filtercamera.application.ApplicationProcess;
  */
 
 class OnCapturedFrameProcessedCallback extends OnCapturedFrameSavedCallback {
-	private static final int SQUARE_WIDTH = 900;
 	private static final float CROP_FACTOR = 2f / 3f;
+	private final Settings settings;
 
 	public OnCapturedFrameProcessedCallback(Context context, String fileNamePrefix) {
 		super(context, fileNamePrefix);
+		settings = Settings.sharedSettings(context);
 	}
 
 	public OnCapturedFrameProcessedCallback(Context context, String fileNamePrefix, OnSavingImageCompletedListener savingImageCompletedListener) {
 		super(context, fileNamePrefix, savingImageCompletedListener);
+		settings = Settings.sharedSettings(context);
 	}
 
 	@Override
 	public void onFrameCaptured(Bitmap bitmap) {
 		mask(bitmap);
-		Bitmap cropped = cropSquare(bitmap, SQUARE_WIDTH, CROP_FACTOR);
+		int width = settings.imageWidth;
+		Bitmap cropped = cropSquare(bitmap, width, CROP_FACTOR);
 		bitmap.recycle();
 		super.onFrameCaptured(cropped);
 	}

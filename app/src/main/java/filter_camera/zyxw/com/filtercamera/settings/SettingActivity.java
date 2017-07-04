@@ -11,6 +11,7 @@ import android.support.annotation.Nullable;
 import android.support.v7.app.AppCompatActivity;
 import android.view.View;
 import android.widget.CheckBox;
+import android.widget.EditText;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
@@ -24,15 +25,15 @@ import butterknife.BindView;
 import butterknife.ButterKnife;
 import butterknife.OnClick;
 import filter_camera.zyxw.com.filtercamera.R;
-import filter_camera.zyxw.com.filtercamera.view.Ipv4AddressEditText;
 
 /**
  * @author yumenosuke-k
  * @since 2017/05/24
  */
 public class SettingActivity extends AppCompatActivity {
+
 	@BindView(R.id.settings_ip_edit_text)
-	Ipv4AddressEditText ipAddressEditText;
+	EditText ipAddressEditText;
 	@BindView(R.id.settings_exposure_checkbox)
 	CheckBox exposureCheckbox;
 	@BindView(R.id.settings_exposure_seekbar)
@@ -45,6 +46,8 @@ public class SettingActivity extends AppCompatActivity {
 	SeekBar greenSeekbar;
 	@BindView(R.id.settings_blue_seekbar)
 	SeekBar blueSeekbar;
+	@BindView(R.id.settings_image_width_edit_text)
+	EditText imageWidthEditText;
 
 	private Settings settings;
 
@@ -68,6 +71,7 @@ public class SettingActivity extends AppCompatActivity {
 		redSeekbar.setProgress(settings.red);
 		greenSeekbar.setProgress(settings.green);
 		blueSeekbar.setProgress(settings.blue);
+		imageWidthEditText.setText(String.valueOf(settings.imageWidth));
 	}
 
 	@Override
@@ -75,12 +79,13 @@ public class SettingActivity extends AppCompatActivity {
 		super.onPause();
 
 		settings.ip = ipAddressEditText.getText().toString();
-		settings.expose = exposureSeekbar.getProgress();
 		settings.autoExpose = exposureCheckbox.isChecked();
+		settings.expose = exposureSeekbar.getProgress();
+		settings.autoColor = colorCheckbox.isChecked();
 		settings.red = redSeekbar.getProgress();
 		settings.green = greenSeekbar.getProgress();
 		settings.blue = blueSeekbar.getProgress();
-		settings.autoColor = colorCheckbox.isChecked();
+		settings.imageWidth = Integer.parseInt(imageWidthEditText.getText().toString());
 		settings.save(this);
 	}
 

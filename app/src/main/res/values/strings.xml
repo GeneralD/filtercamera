@@ -43,4 +43,5 @@
 	<string name="message_server_responded">Server responded: %s</string>
 	<string name="camera_group1_label">Group1</string>
 	<string name="camera_group2_label">Group2</string>
+	<string name="image_width_label">Image Width</string>
 </resources>

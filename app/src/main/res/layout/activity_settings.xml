@@ -52,8 +52,9 @@
 		android:layout_height="48dp"
 		android:layout_marginEnd="8dp"
 		android:layout_marginStart="0dp"
-		android:layout_marginTop="8dp"
+		android:layout_marginTop="10dp"
 		android:ems="10"
+		app:layout_constraintHorizontal_bias="1.0"
 		app:layout_constraintLeft_toLeftOf="@+id/guideline"
 		app:layout_constraintRight_toLeftOf="@+id/settings_check_button"
 		app:layout_constraintTop_toBottomOf="@+id/textView19"/>
@@ -70,7 +71,7 @@
 		app:layout_constraintTop_toBottomOf="@+id/textView19"/>
 
 	<ImageView
-		android:id="@+id/imageView10"
+		android:id="@+id/horizontal_bar1"
 		android:layout_width="0dp"
 		android:layout_height="10dp"
 		android:layout_marginEnd="0dp"
@@ -81,53 +82,32 @@
 		app:layout_constraintRight_toLeftOf="@+id/guideline2"
 		app:layout_constraintTop_toBottomOf="@+id/settings_ip_edit_text"
 		app:srcCompat="@drawable/bar"/>
-<!--
+
 	<TextView
 		android:id="@+id/textView20"
 		android:layout_width="wrap_content"
 		android:layout_height="22dp"
 		android:layout_marginStart="0dp"
 		android:layout_marginTop="8dp"
-		android:text="@string/label_focus"
+		android:text="@string/image_width_label"
 		app:layout_constraintLeft_toLeftOf="@+id/guideline"
-		app:layout_constraintTop_toBottomOf="@+id/imageView9"/>
+		app:layout_constraintTop_toBottomOf="@+id/horizontal_bar1"/>
 
-	<CheckBox
-		android:id="@+id/settings_focus_checkbox"
+	<filter_camera.zyxw.com.filtercamera.view.ImageWidthEditText
+		android:id="@+id/settings_image_width_edit_text"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:layout_marginEnd="8dp"
 		android:layout_marginTop="0dp"
+		android:labelFor="@+id/settings_image_width_edit_text"
+		android:digits="0123456789"
+		android:ems="2"
+		android:inputType="number|numberDecimal"
 		app:layout_constraintRight_toLeftOf="@+id/guideline2"
-		app:layout_constraintTop_toBottomOf="@+id/imageView9"/>
-
-	<TextView
-		android:id="@+id/textView21"
-		android:layout_width="wrap_content"
-		android:layout_height="22dp"
-		android:layout_marginEnd="0dp"
-		android:layout_marginTop="8dp"
-		android:text="@string/label_auto"
-		android:textAlignment="center"
-		app:layout_constraintRight_toLeftOf="@+id/settings_focus_checkbox"
-		app:layout_constraintTop_toBottomOf="@+id/imageView9"
-		tools:layout_editor_absoluteX="272dp"
-		tools:layout_editor_absoluteY="141dp"/>
-
-	<SeekBar
-		android:id="@+id/settings_focus_seekber"
-		style="@style/Widget.AppCompat.SeekBar"
-		android:layout_width="0dp"
-		android:layout_height="wrap_content"
-		android:layout_marginEnd="8dp"
-		android:layout_marginStart="8dp"
-		android:layout_marginTop="8dp"
-		app:layout_constraintLeft_toLeftOf="@+id/guideline"
-		app:layout_constraintRight_toLeftOf="@+id/guideline2"
-		app:layout_constraintTop_toBottomOf="@+id/textView20"/>
+		app:layout_constraintTop_toBottomOf="@+id/horizontal_bar1"/>
 
 	<ImageView
-		android:id="@+id/imageView10"
+		android:id="@+id/horizontal_bar2"
 		android:layout_width="0dp"
 		android:layout_height="10dp"
 		android:layout_marginEnd="0dp"
@@ -136,9 +116,9 @@
 		android:contentDescription="@string/content_description_horizontal_bar"
 		app:layout_constraintLeft_toLeftOf="@+id/guideline"
 		app:layout_constraintRight_toLeftOf="@+id/guideline2"
-		app:layout_constraintTop_toBottomOf="@+id/settings_focus_seekber"
+		app:layout_constraintTop_toBottomOf="@+id/settings_image_width_edit_text"
 		app:srcCompat="@drawable/bar"/>
--->
+
 	<TextView
 		android:id="@+id/textView22"
 		android:layout_width="wrap_content"
@@ -147,7 +127,7 @@
 		android:layout_marginTop="8dp"
 		android:text="@string/label_exposure"
 		app:layout_constraintLeft_toLeftOf="@+id/guideline"
-		app:layout_constraintTop_toBottomOf="@+id/imageView10"/>
+		app:layout_constraintTop_toBottomOf="@+id/horizontal_bar2"/>
 
 	<CheckBox
 		android:id="@+id/settings_exposure_checkbox"
@@ -156,7 +136,7 @@
 		android:layout_marginEnd="8dp"
 		android:layout_marginTop="0dp"
 		app:layout_constraintRight_toLeftOf="@+id/guideline2"
-		app:layout_constraintTop_toBottomOf="@+id/imageView10"/>
+		app:layout_constraintTop_toBottomOf="@+id/horizontal_bar2"/>
 
 	<TextView
 		android:id="@+id/textView23"
@@ -167,7 +147,7 @@
 		android:text="@string/label_auto"
 		android:textAlignment="center"
 		app:layout_constraintRight_toLeftOf="@+id/settings_exposure_checkbox"
-		app:layout_constraintTop_toBottomOf="@+id/imageView10"
+		app:layout_constraintTop_toBottomOf="@+id/horizontal_bar2"
 		tools:layout_editor_absoluteX="280dp"/>
 
 	<SeekBar
@@ -229,7 +209,7 @@
 		app:layout_constraintTop_toBottomOf="@+id/textView22"/>
 
 	<ImageView
-		android:id="@+id/imageView11"
+		android:id="@+id/horizontal_bar3"
 		android:layout_width="0dp"
 		android:layout_height="10dp"
 		android:layout_marginEnd="0dp"
@@ -249,7 +229,7 @@
 		android:layout_marginTop="8dp"
 		android:text="@string/label_color"
 		app:layout_constraintLeft_toLeftOf="@+id/guideline"
-		app:layout_constraintTop_toBottomOf="@+id/imageView11"/>
+		app:layout_constraintTop_toBottomOf="@+id/horizontal_bar3"/>
 
 	<CheckBox
 		android:id="@+id/settings_color_checkbox"
@@ -258,7 +238,7 @@
 		android:layout_marginEnd="8dp"
 		android:layout_marginTop="0dp"
 		app:layout_constraintRight_toLeftOf="@+id/guideline2"
-		app:layout_constraintTop_toBottomOf="@+id/imageView11"/>
+		app:layout_constraintTop_toBottomOf="@+id/horizontal_bar3"/>
 
 	<TextView
 		android:id="@+id/textView30"
@@ -269,7 +249,7 @@
 		android:text="@string/label_auto"
 		android:textAlignment="center"
 		app:layout_constraintRight_toLeftOf="@+id/settings_color_checkbox"
-		app:layout_constraintTop_toBottomOf="@+id/imageView11"
+		app:layout_constraintTop_toBottomOf="@+id/horizontal_bar3"
 		tools:layout_editor_absoluteX="280dp"/>
 
 	<SeekBar
@@ -358,5 +338,19 @@
 
 		<requestFocus/>
 	</Button>
+
+	<ImageView
+		android:id="@+id/horizontal_bar4"
+		android:layout_width="0dp"
+		android:layout_height="10dp"
+		android:layout_marginEnd="0dp"
+		android:layout_marginStart="0dp"
+		android:layout_marginTop="8dp"
+		android:contentDescription="@string/content_description_horizontal_bar"
+		app:layout_constraintLeft_toLeftOf="@+id/guideline"
+		app:layout_constraintRight_toLeftOf="@+id/guideline2"
+		app:layout_constraintTop_toBottomOf="@+id/settings_blue_seekbar"
+		app:srcCompat="@drawable/bar"/>
+
 
 </android.support.constraint.ConstraintLayout>
