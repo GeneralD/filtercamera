@@ -152,7 +152,7 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 				.addMultipartFile("theFile", path)
 				.addMultipartParameter(appProcess.getGender().postKey(), appProcess.getGender().postValue().toString())
 				.addMultipartParameter(appProcess.getGeneration().postKey(), appProcess.getGeneration().postValue().toString())
-				.addMultipartParameter(appProcess.getGroup().postKey(), appProcess.getGroup().postValue().toString())
+				.addMultipartParameter("cameraGroup", String.valueOf(settings.cameraGroup))
 				.setOkHttpClient(okHttpClient)
 				.build()
 				.setUploadProgressListener(new UploadProgressListener() {

@@ -32,9 +32,7 @@ public class ApplicationProcess {
 	private Gender gender = Gender.None;
 
 	private Generation generation = Generation.None;
-
-	private Group group = Group.None;
-
+	
 	private Bitmap photo;
 
 	/**
@@ -71,24 +69,6 @@ public class ApplicationProcess {
 	 */
 	public void setGeneration(Generation generation) {
 		this.generation = generation;
-	}
-
-	/**
-	 * Gets group.
-	 *
-	 * @return the group
-	 */
-	public Group getGroup() {
-		return group;
-	}
-
-	/**
-	 * Sets group.
-	 *
-	 * @param group the group
-	 */
-	public void setGroup(Group group) {
-		this.group = group;
 	}
 
 	/**

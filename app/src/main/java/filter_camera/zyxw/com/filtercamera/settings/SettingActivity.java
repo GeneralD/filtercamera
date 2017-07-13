@@ -48,6 +48,8 @@ public class SettingActivity extends AppCompatActivity {
 	SeekBar blueSeekbar;
 	@BindView(R.id.settings_image_width_edit_text)
 	EditText imageWidthEditText;
+	@BindView(R.id.settings_camera_group_edit_text)
+	EditText cameraGroupEditText;
 
 	private Settings settings;
 
@@ -72,6 +74,7 @@ public class SettingActivity extends AppCompatActivity {
 		greenSeekbar.setProgress(settings.green);
 		blueSeekbar.setProgress(settings.blue);
 		imageWidthEditText.setText(String.valueOf(settings.imageWidth));
+		cameraGroupEditText.setText(String.valueOf(settings.cameraGroup));
 	}
 
 	@Override
@@ -86,6 +89,7 @@ public class SettingActivity extends AppCompatActivity {
 		settings.green = greenSeekbar.getProgress();
 		settings.blue = blueSeekbar.getProgress();
 		settings.imageWidth = Integer.parseInt(imageWidthEditText.getText().toString());
+		settings.cameraGroup = Integer.parseInt(cameraGroupEditText.getText().toString());
 		settings.save(this);
 	}
 

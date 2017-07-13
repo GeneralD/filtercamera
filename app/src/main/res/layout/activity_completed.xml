@@ -164,31 +164,6 @@
 				android:textColor="@android:color/background_light"/>
 		</RadioGroup>
 
-		<RadioGroup
-			android:id="@+id/complete_group_radio_group"
-			android:layout_width="match_parent"
-			android:layout_height="match_parent"
-			android:orientation="horizontal">
-
-			<RadioButton
-				android:id="@+id/complete_group1_radio_button"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:layout_weight="1"
-				android:buttonTint="@android:color/background_light"
-				android:checked="true"
-				android:text="@string/camera_group1_label"
-				android:textColor="@android:color/background_light"/>
-
-			<RadioButton
-				android:id="@+id/complete_group2_radio_button"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:layout_weight="1"
-				android:buttonTint="@android:color/background_light"
-				android:text="@string/camera_group2_label"
-				android:textColor="@android:color/background_light"/>
-		</RadioGroup>
 	</LinearLayout>
 
 

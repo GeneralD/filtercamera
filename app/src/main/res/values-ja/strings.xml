@@ -37,4 +37,5 @@
 	<string name="camera_group1_label">グループ1</string>
 	<string name="camera_group2_label">グループ2</string>
 	<string name="image_width_label">画像の幅</string>
+	<string name="camera_group_label">カメラグループ</string>
 </resources>

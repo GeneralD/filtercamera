@@ -42,6 +42,7 @@ public class ImageWidthEditText extends android.support.v7.widget.AppCompatEditT
 			setSampleText();
 		} else {
 			setRawInputType(InputType.TYPE_CLASS_NUMBER);
+			setMaxLines(1);
 			setOnFocusChangeListener(this);
 			setFilters(new InputFilter[]{this});
 		}
