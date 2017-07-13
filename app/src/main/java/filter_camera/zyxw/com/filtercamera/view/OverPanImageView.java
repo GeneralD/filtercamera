@@ -5,11 +5,13 @@
 
 package filter_camera.zyxw.com.filtercamera.view;
 
+import android.app.Activity;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.os.Handler;
 import android.support.annotation.FloatRange;
 import android.util.AttributeSet;
+import android.util.DisplayMetrics;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.ScaleGestureDetector;
@@ -109,6 +111,18 @@ public class OverPanImageView extends ImageView {
 		});
 
 		setTouchEnabled(true);
+	}
+
+	@Override
+	protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+		DisplayMetrics displayMetrics = new DisplayMetrics();
+		((Activity) getContext()).getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
+		int displayHeight = displayMetrics.heightPixels;
+		int displayWidth = displayMetrics.widthPixels;
+		float displayAspect = (float) displayWidth / (float) displayHeight;
+		float imageAspect = (float) mImageWidth / (float) mImageHeight;
+		if (displayAspect < imageAspect) setMeasuredDimension(displayWidth, (int) ((float) displayWidth / imageAspect));
+		else setMeasuredDimension((int) (imageAspect * (float) displayHeight), displayHeight);
 	}
 
 	@Override

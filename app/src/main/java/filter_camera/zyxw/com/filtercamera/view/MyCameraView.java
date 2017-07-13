@@ -5,6 +5,7 @@
 
 package filter_camera.zyxw.com.filtercamera.view;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
@@ -12,7 +13,9 @@ import android.graphics.BitmapFactory;
 import android.graphics.Matrix;
 import android.hardware.Camera;
 import android.os.Handler;
+import android.support.annotation.FloatRange;
 import android.util.AttributeSet;
+import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.Surface;
 import android.view.SurfaceHolder;
@@ -20,6 +23,7 @@ import android.view.View;
 import android.view.WindowManager;
 
 import com.annimon.stream.Stream;
+import com.annimon.stream.function.Predicate;
 
 import net.protyposis.android.spectaculum.InputSurfaceHolder;
 import net.protyposis.android.spectaculum.SpectaculumView;
@@ -45,6 +49,7 @@ public class MyCameraView extends SpectaculumView implements Camera.PictureCallb
 	private int cameraDisplayOrientation;
 	private Settings settings;
 	private boolean capturing = false;
+	private float pictureSizeScaleBuffer = 1;
 
 	public MyCameraView(Context context) {
 		super(context);
@@ -199,6 +204,10 @@ public class MyCameraView extends SpectaculumView implements Camera.PictureCallb
 		startCamera();
 	}
 
+	public void setPictureSizeScaleBuffer(@FloatRange(from = 1f, to = 2f) float pictureSizeScaleBuffer) {
+		this.pictureSizeScaleBuffer = pictureSizeScaleBuffer;
+	}
+
 	private void startCamera() {
 		try {
 			if (mCamera == null) {
@@ -263,31 +272,11 @@ public class MyCameraView extends SpectaculumView implements Camera.PictureCallb
 		}
 	}
 
+	/*
 	private void adjustPreviewSizeAndPictureSize(Camera.Parameters params) {
 		// set picture size and preview size
 		final Stream<Camera.Size> picSizes = Stream.of(params.getSupportedPictureSizes());
 		final Stream<Camera.Size> preSizes = Stream.of(params.getSupportedPreviewSizes());
-					/*
-					Camera.Size bestSize = picSizes.filter(new Predicate<Camera.Size>() {
-						@Override
-						public boolean test(final Camera.Size picSize) {
-							return preSizes.anyMatch(new Predicate<Camera.Size>() {
-								@Override
-								public boolean test(Camera.Size preSize) {
-									return preSize.equals(picSize);
-								}
-							});
-						}
-					}).max(new Comparator<Camera.Size>() {
-						@Override
-						public int compare(Camera.Size o1, Camera.Size o2) {
-							return o1.width * o1.height - o2.width * o2.height;
-						}
-					}).get();
-					assert bestSize != null;
-					params.setPictureSize(bestSize.width, bestSize.height);
-					params.setPreviewSize(bestSize.width, bestSize.height);
-					*/
 		Comparator<? super Camera.Size> maxComp = new Comparator<Camera.Size>() {
 			@Override
 			public int compare(Camera.Size o1, Camera.Size o2) {
@@ -301,6 +290,75 @@ public class MyCameraView extends SpectaculumView implements Camera.PictureCallb
 
 		Log.i(TAG, String.format("picture size: %dx%d, preview size: %dx%d", pic.width, pic.height, pre.width, pre.height));
 	}
+	/*/
+	private void adjustPreviewSizeAndPictureSize(Camera.Parameters params) {
+
+		DisplayMetrics displayMetrics = new DisplayMetrics();
+		((Activity) getContext()).getWindowManager().getDefaultDisplay().getMetrics(displayMetrics); // exclude software buttons area but include top-bar
+		int screenWidth = displayMetrics.widthPixels;
+		int screenHeight = displayMetrics.heightPixels;
+		final float screenAspect = calculateAspect(screenWidth, screenHeight);
+
+		Log.i(TAG, String.format("display size: %dx%d, aspect: %f", screenWidth, screenHeight, screenAspect));
+
+		// set picture size and preview size
+		final Stream<Camera.Size> picSizes = Stream.of(params.getSupportedPictureSizes());
+		final Stream<Camera.Size> preSizes = Stream.of(params.getSupportedPreviewSizes());
+
+		final Camera.Size pic = picSizes.filter(new Predicate<Camera.Size>() {
+			@Override
+			public boolean test(Camera.Size value) {
+				float asp = calculateAspect(value);
+				return screenAspect <= asp;
+			}
+		}).filter(new Predicate<Camera.Size>() {
+			final int minRequiredPicSize = (int) ((float) settings.imageWidth * pictureSizeScaleBuffer);
+
+			@Override
+			public boolean test(Camera.Size value) {
+				return Math.min(value.width, value.height) >= minRequiredPicSize;
+			}
+		}).min(new Comparator<Camera.Size>() {
+			@Override
+			public int compare(Camera.Size o1, Camera.Size o2) {
+				return o1.width - o2.width;
+			}
+		}).get();
+
+		final float pictureAspect = calculateAspect(pic);
+
+		// select preview size whose aspect is same as picture's.
+		final Camera.Size pre = preSizes.filter(new Predicate<Camera.Size>() {
+			@Override
+			public boolean test(Camera.Size value) {
+				float asp = calculateAspect(value);
+				return Math.abs(asp - pictureAspect) < .02f;
+			}
+		}).max(new Comparator<Camera.Size>() {
+			@Override
+			public int compare(Camera.Size o1, Camera.Size o2) {
+				return o1.width - o2.width;
+			}
+		}).get();
+
+		final float previewAspect = calculateAspect(pre);
+
+		params.setPictureSize(pic.width, pic.height);
+		params.setPreviewSize(pre.width, pre.height);
+
+		Log.i(TAG, String.format("picture size: %dx%d, aspect: %f", pic.width, pic.height, pictureAspect));
+		Log.i(TAG, String.format("preview size: %dx%d, aspect: %f", pre.width, pre.height, previewAspect));
+	}
+
+	private float calculateAspect(int w, int h) {
+		return (float) Math.min(w, h) / (float) Math.max(w, h);
+	}
+
+	private float calculateAspect(Camera.Size size) {
+		return calculateAspect(size.width, size.height);
+	}
+
+	//*/
 
 	private void stopCamera() {
 		if (mCamera != null) {

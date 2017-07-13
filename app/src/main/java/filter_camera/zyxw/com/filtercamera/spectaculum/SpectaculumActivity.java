@@ -34,6 +34,8 @@ public class SpectaculumActivity extends Activity {
 	private static final int EFFECT_INDEX_NO_EFFECT = 0;
 	private static final int EFFECT_INDEX_CUSTOM_FILTER_EFFECT = 1;
 
+	private static final float PICTURE_SIZE_SCALE_BUFFER = 1.3f;
+
 	@BindView(R.id.camera_spectaculum_view)
 	MyCameraView cameraView;
 	@BindView(R.id.camera_background_image_view)
@@ -50,6 +52,7 @@ public class SpectaculumActivity extends Activity {
 
 		settings = Settings.sharedSettings(this);
 
+		cameraView.setPictureSizeScaleBuffer(PICTURE_SIZE_SCALE_BUFFER);
 		cameraView.setPipelineResolution(PipelineResolution.VIEW);
 //		cameraView.setTouchEnabled(true); // enable zoom and pan
 

@@ -48,6 +48,8 @@ public class OnCapturedFrameSavedCallback implements SpectaculumView.OnFrameCapt
 		String name = mFileNamePrefix + System.currentTimeMillis() + ".png";
 		final boolean result = saveBitmapToFile(bitmap, name);
 		File path = mContext.getFileStreamPath(name);
+		if (result)
+			Log.i(getClass().getSimpleName(), String.format("a bitmap(%dx%d) has saved to %s", bitmap.getWidth(), bitmap.getHeight(), path));
 		if (onSavingImageCompletedListener != null) onSavingImageCompletedListener.onCompleted(path, result);
 	}
 
