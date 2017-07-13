@@ -89,6 +89,15 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 		CustomFilterEffect customFilterEffect = new CustomFilterEffect(settings);
 		resultImageView.addEffect(new NoEffect(), customFilterEffect);
 		resultImageView.selectEffect(EFFECT_INDEX_CUSTOM_FILTER_EFFECT);
+
+		// set image
+		Bitmap bitmap = appProcess.getPhoto();
+		assert bitmap != null;
+		try {
+			resultImageView.setImageBitmap(bitmap);
+		} catch (IllegalArgumentException e) {
+			e.printStackTrace();
+		}
 	}
 
 	@Override
@@ -101,12 +110,6 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 	protected void onResume() {
 		super.onResume();
 		resultImageView.onResume();
-
-		// set image
-		ApplicationProcess applicationProcess = ApplicationProcess.sharedProcess();
-		Bitmap bitmap = applicationProcess.getPhoto();
-		assert bitmap != null;
-		resultImageView.setImageBitmap(bitmap);
 
 		// update parameters
 		resultImageView.selectEffect(EFFECT_INDEX_NO_EFFECT);
