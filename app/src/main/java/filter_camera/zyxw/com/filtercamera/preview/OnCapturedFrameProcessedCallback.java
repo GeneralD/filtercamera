@@ -24,7 +24,7 @@ import filter_camera.zyxw.com.filtercamera.settings.Settings;
  */
 
 class OnCapturedFrameProcessedCallback extends OnCapturedFrameSavedCallback {
-	private static final float CROP_FACTOR = 2f / 3f;
+	private static final float CROP_FACTOR = .8f;
 	private final Settings settings;
 
 	public OnCapturedFrameProcessedCallback(Context context, String fileNamePrefix) {

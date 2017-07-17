@@ -11,6 +11,7 @@ import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.os.Handler;
 import android.view.View;
+import android.widget.ImageView;
 
 import com.kaopiz.kprogresshud.KProgressHUD;
 
@@ -27,7 +28,6 @@ import filter_camera.zyxw.com.filtercamera.preview.PreviewActivity;
 import filter_camera.zyxw.com.filtercamera.settings.SettingActivity;
 import filter_camera.zyxw.com.filtercamera.settings.Settings;
 import filter_camera.zyxw.com.filtercamera.view.MyCameraView;
-import filter_camera.zyxw.com.filtercamera.view.PhotoFrameView;
 
 public class SpectaculumActivity extends Activity {
 
@@ -38,8 +38,8 @@ public class SpectaculumActivity extends Activity {
 
 	@BindView(R.id.camera_spectaculum_view)
 	MyCameraView cameraView;
-	@BindView(R.id.camera_background_image_view)
-	PhotoFrameView photoFrameView;
+	@BindView(R.id.camera_frame_image_view)
+	ImageView photoFrameView;
 
 	private Settings settings;
 	private KProgressHUD hud;

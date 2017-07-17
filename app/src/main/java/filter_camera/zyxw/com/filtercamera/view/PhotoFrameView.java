@@ -19,6 +19,7 @@ import android.util.Log;
 
 import java.util.Random;
 
+import filter_camera.zyxw.com.filtercamera.BuildConfig;
 import filter_camera.zyxw.com.filtercamera.R;
 import filter_camera.zyxw.com.filtercamera.application.ApplicationProcess;
 import filter_camera.zyxw.com.filtercamera.application.Gender;
@@ -76,6 +77,11 @@ public class PhotoFrameView extends android.support.v7.widget.AppCompatImageView
 	}
 
 	private void setRandomImage() {
+		if (BuildConfig.FLAVOR.equals("okasan")) {
+			setImage(Gender.Man, Generation.Adult);
+			return;
+		}
+
 		Random r = new Random();
 		setImage(r.nextBoolean() ? Gender.Man : Gender.Woman, r.nextBoolean() ? Generation.Adult : Generation.Child);
 	}
@@ -120,6 +126,11 @@ public class PhotoFrameView extends android.support.v7.widget.AppCompatImageView
 
 	@Override
 	protected void onDraw(Canvas canvas) {
+		if (BuildConfig.FLAVOR.equals("okasan")) {
+			super.onDraw(canvas);
+			return;
+		}
+
 		if (getWidth() / imageAspect < getHeight()) {
 			int offset = (getHeight() - (int) (getWidth() / imageAspect)) / 2;
 			rect.set(0, 0, getWidth(), offset);
