@@ -22,11 +22,6 @@
 		android:supportsRtl="true"
 		android:theme="@style/AppTheme">
 		<activity
-			android:name=".camera2.CameraActivity"
-			android:launchMode="singleTask"
-			android:screenOrientation="portrait">
-		</activity>
-		<activity
 			android:name=".spectaculum.SpectaculumActivity"
 			android:launchMode="singleTask"
 			android:screenOrientation="portrait">
