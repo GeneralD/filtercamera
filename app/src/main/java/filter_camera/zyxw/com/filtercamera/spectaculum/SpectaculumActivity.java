@@ -10,6 +10,7 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.os.Handler;
+import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 
@@ -41,7 +42,6 @@ public class SpectaculumActivity extends Activity {
 	@BindView(R.id.camera_frame_image_view)
 	ImageView photoFrameView;
 
-	private Settings settings;
 	private KProgressHUD hud;
 
 	@Override
@@ -49,8 +49,6 @@ public class SpectaculumActivity extends Activity {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_spectaculum);
 		ButterKnife.bind(this);
-
-		settings = Settings.sharedSettings(this);
 
 		cameraView.setPictureSizeScaleBuffer(PICTURE_SIZE_SCALE_BUFFER);
 		cameraView.setPipelineResolution(PipelineResolution.VIEW);
@@ -67,6 +65,7 @@ public class SpectaculumActivity extends Activity {
 					@Override
 					public void run() {
 						if (hud != null) hud.dismiss();
+						hud = null;
 						Intent intent = new Intent(SpectaculumActivity.this, PreviewActivity.class);
 						startActivity(intent);
 					}
@@ -75,6 +74,7 @@ public class SpectaculumActivity extends Activity {
 		});
 
 		// add filter effects
+		Settings settings = Settings.sharedSettings(this);
 		CustomFilterEffect customFilterEffect = new CustomFilterEffect(settings);
 		cameraView.addEffect(new NoEffect(), customFilterEffect);
 		cameraView.selectEffect(EFFECT_INDEX_CUSTOM_FILTER_EFFECT);
@@ -111,6 +111,10 @@ public class SpectaculumActivity extends Activity {
 
 	@OnClick(R.id.camera_capture_button)
 	public void onCameraCaptureButtonClicked() {
+		if (hud != null) {
+			Log.w(getClass().getSimpleName(), "Camera has already been ordered to capture.");
+			return;
+		}
 		hud = KProgressHUD.create(this)
 				.setStyle(KProgressHUD.Style.SPIN_INDETERMINATE)
 				.setLabel("Please Wait")

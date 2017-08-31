@@ -60,8 +60,6 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 	@BindView(R.id.preview_background_image_view)
 	PhotoFrameView photoFrameView;
 
-	private Settings settings;
-	private ApplicationProcess appProcess;
 	private KProgressHUD hud;
 
 	@Override
@@ -69,9 +67,6 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_preview);
 		ButterKnife.bind(this);
-
-		settings = Settings.sharedSettings(this);
-		appProcess = ApplicationProcess.sharedProcess();
 
 		resultImageView.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
 			@Override
@@ -86,11 +81,13 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 		resultImageView.setMinZoomLevel(.8f);
 
 		// add filter effects
+		Settings settings = Settings.sharedSettings(this);
 		CustomFilterEffect customFilterEffect = new CustomFilterEffect(settings);
 		resultImageView.addEffect(new NoEffect(), customFilterEffect);
 		resultImageView.selectEffect(EFFECT_INDEX_CUSTOM_FILTER_EFFECT);
 
 		// set image
+		ApplicationProcess appProcess = ApplicationProcess.sharedProcess();
 		Bitmap bitmap = appProcess.getPhoto();
 		assert bitmap != null;
 		try {
@@ -123,13 +120,13 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 
 	@OnClick(R.id.preview_send_to_server_button)
 	public void onPreviewSendToServerButtonClicked() {
+		ApplicationProcess appProcess = ApplicationProcess.sharedProcess();
 		if (appProcess.getGender() == Gender.None || appProcess.getGeneration() == Generation.None) {
 			Toast.makeText(this, R.string.message_tell_gender, Toast.LENGTH_LONG).show();
 			return;
 		}
 
-		resultImageView.captureFrame();
-
+		if (hud != null) return;
 		hud = KProgressHUD.create(this)
 				.setStyle(KProgressHUD.Style.ANNULAR_DETERMINATE)
 				.setLabel("Please Wait")
@@ -137,11 +134,15 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 				.setCancellable(false)
 				.setMaxProgress(100)
 				.show();
+
+		resultImageView.captureFrame();
 	}
 
 	@Override
 	public void onCompleted(final File path, boolean success) {
 		final Context context = this;
+		final Settings settings = Settings.sharedSettings(this);
+		final ApplicationProcess appProcess = ApplicationProcess.sharedProcess();
 		final String url = String.format(getString(R.string.url_upload_destination), settings.ip);
 
 		OkHttpClient okHttpClient = new OkHttpClient().newBuilder()
@@ -166,6 +167,8 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 			@Override
 			public void onResponse(Response okHttpResponse, String response) {
 				hud.dismiss();
+				hud = null;
+
 				String s = response.replaceAll("(\r|\n)", "");
 				if ("1".equals(s)) {
 					runOnUiThread(new Runnable() {
@@ -189,7 +192,9 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 
 			@Override
 			public void onError(ANError anError) {
-//				Toast.makeText(context, anError.getMessage(), Toast.LENGTH_LONG).show();
+				hud.dismiss();
+				hud = null;
+
 				Sneaker.with(PreviewActivity.this)
 						.setTitle(getString(R.string.message_upload_failed))
 						.setMessage(anError.getMessage())
@@ -198,7 +203,6 @@ public class PreviewActivity extends Activity implements OnCapturedFrameSavedCal
 						.autoHide(true)
 						.sneakError();
 				anError.printStackTrace();
-				hud.dismiss();
 			}
 		});
 

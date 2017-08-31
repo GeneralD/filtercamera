@@ -24,27 +24,27 @@
 		<activity
 			android:name=".camera2.CameraActivity"
 			android:launchMode="singleTask"
-			android:screenOrientation="sensorPortrait">
+			android:screenOrientation="portrait">
 		</activity>
 		<activity
 			android:name=".spectaculum.SpectaculumActivity"
 			android:launchMode="singleTask"
-			android:screenOrientation="sensorPortrait">
+			android:screenOrientation="portrait">
 		</activity>
 		<activity
 			android:name=".settings.SettingActivity"
 			android:launchMode="singleTask"
-			android:screenOrientation="sensorPortrait">
+			android:screenOrientation="portrait">
 		</activity>
 		<activity
 			android:name=".preview.PreviewActivity"
 			android:launchMode="singleTask"
-			android:screenOrientation="sensorPortrait">
+			android:screenOrientation="portrait">
 		</activity>
 		<activity
 			android:name=".CompletedActivity"
 			android:launchMode="singleTask"
-			android:screenOrientation="sensorPortrait">
+			android:screenOrientation="portrait">
 			<intent-filter>
 				<action android:name="android.intent.action.MAIN"/>
 
