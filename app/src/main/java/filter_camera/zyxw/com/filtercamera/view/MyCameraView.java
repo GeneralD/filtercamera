@@ -11,12 +11,14 @@ import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Matrix;
+import android.graphics.Rect;
 import android.hardware.Camera;
 import android.os.Handler;
 import android.support.annotation.FloatRange;
 import android.util.AttributeSet;
 import android.util.DisplayMetrics;
 import android.util.Log;
+import android.view.MotionEvent;
 import android.view.Surface;
 import android.view.SurfaceHolder;
 import android.view.View;
@@ -30,6 +32,7 @@ import net.protyposis.android.spectaculum.SpectaculumView;
 
 import java.io.IOException;
 import java.lang.reflect.Field;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
@@ -43,6 +46,7 @@ import filter_camera.zyxw.com.filtercamera.settings.Settings;
 public class MyCameraView extends SpectaculumView implements Camera.PictureCallback {
 
 	private static final String TAG = MyCameraView.class.getSimpleName();
+	private static final String DEFAULT_FOCUS_MODE = Camera.Parameters.FOCUS_MODE_CONTINUOUS_VIDEO;
 
 	private Camera mCamera;
 	private int mCameraId;
@@ -50,6 +54,8 @@ public class MyCameraView extends SpectaculumView implements Camera.PictureCallb
 	private Settings settings;
 	private boolean capturing = false;
 	private float pictureSizeScaleBuffer = 1;
+	private boolean zoomAndPanEnabled;
+	private boolean touchFocusEnabled;
 
 	public MyCameraView(Context context) {
 		super(context);
@@ -94,6 +100,39 @@ public class MyCameraView extends SpectaculumView implements Camera.PictureCallb
 		if (settings.autoRestoreZoom) storeZoom();
 		stopCamera();
 		super.onPause();
+	}
+
+	private boolean blockAutoFocus;
+
+	@Override
+	public boolean onTouchEvent(final MotionEvent event) {
+		if (zoomAndPanEnabled) super.onTouchEvent(event);
+		if (touchFocusEnabled && !blockAutoFocus && event.getAction() == MotionEvent.ACTION_DOWN && mCamera != null) {
+			blockAutoFocus = true;
+			Camera.Parameters params = mCamera.getParameters();
+			if (params.getMaxNumFocusAreas() > 0) {
+				int x = (int) event.getY();
+				int y = (int) (getWidth() - event.getX());
+				int fx = x * 2000 / params.getPreviewSize().width - 1000;
+				int fy = y * 2000 / params.getPreviewSize().width - 1000;
+				if (fx < -950) fx = -950;
+				if (fx > 950) fx = 950;
+				if (fy < -950) fy = -950;
+				if (fy > 950) fy = 950;
+				List<Camera.Area> area = new ArrayList<>();
+				area.add(new Camera.Area(new Rect(fx - 50, fy - 50, fx + 50, fy + 50), 1));
+				params.setFocusAreas(area);
+				params.setFocusMode(Camera.Parameters.FOCUS_MODE_AUTO);
+				mCamera.setParameters(params);
+				mCamera.autoFocus(new Camera.AutoFocusCallback() {
+					@Override
+					public void onAutoFocus(boolean success, Camera camera) {
+						blockAutoFocus = false;
+					}
+				});
+			}
+		}
+		return true;
 	}
 
 	@Override
@@ -217,7 +256,7 @@ public class MyCameraView extends SpectaculumView implements Camera.PictureCallb
 				List<String> supportedFocusModes = mCamera.getParameters().getSupportedFocusModes();
 				final Camera.Parameters params = mCamera.getParameters();
 				if (supportedFocusModes != null && supportedFocusModes.contains(Camera.Parameters.FOCUS_MODE_CONTINUOUS_VIDEO))
-					params.setFocusMode(Camera.Parameters.FOCUS_MODE_CONTINUOUS_VIDEO);
+					params.setFocusMode(DEFAULT_FOCUS_MODE);
 				adjustPreviewSizeAndPictureSize(params);
 				mCamera.setParameters(params);
 
@@ -426,4 +465,41 @@ public class MyCameraView extends SpectaculumView implements Camera.PictureCallb
 			}
 		}, interval);
 	}
+
+	/**
+	 * Sets zooming and panning enabled.
+	 *
+	 * @param enabled the enabled
+	 */
+	public void setZoomAndPanEnabled(boolean enabled) {
+		if (this.zoomAndPanEnabled = enabled) setTouchEnabled(true);
+	}
+
+	/**
+	 * Is zooming and panning enabled.
+	 *
+	 * @return the boolean
+	 */
+	public boolean isZoomAndPanEnabled() {
+		return zoomAndPanEnabled;
+	}
+
+	/**
+	 * Sets touch-focus enabled.
+	 *
+	 * @param enabled the enabled
+	 */
+	public void setTouchFocusEnabled(boolean enabled) {
+		if (this.touchFocusEnabled = enabled) setTouchEnabled(true);
+	}
+
+	/**
+	 * Is touch-focus enabled.
+	 *
+	 * @return the boolean
+	 */
+	public boolean isTouchFocusEnabled() {
+		return touchFocusEnabled;
+	}
+
 }

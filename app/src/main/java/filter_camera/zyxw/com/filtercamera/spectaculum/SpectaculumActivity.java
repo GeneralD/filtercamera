@@ -52,7 +52,8 @@ public class SpectaculumActivity extends Activity {
 
 		cameraView.setPictureSizeScaleBuffer(PICTURE_SIZE_SCALE_BUFFER);
 		cameraView.setPipelineResolution(PipelineResolution.VIEW);
-//		cameraView.setTouchEnabled(true); // enable zoom and pan
+		cameraView.setZoomAndPanEnabled(false);
+		cameraView.setTouchFocusEnabled(true);
 
 		// when frame captured, call next activity from main thread.
 		final Handler handler = new Handler();
